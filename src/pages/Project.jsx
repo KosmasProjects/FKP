@@ -5,6 +5,7 @@ import PageTitle from "../components/PageTitle";
 import PreviewGrid from "../components/PreviewGrid";
 import SocialLinks from "../components/SocialLinks";
 import Podcasts from "../components/Podcasts";
+import ProjectArchive from "../components/archive/ProjectArchive";
 import { loadContent } from "../data/content";
 
 const hashId = () => decodeURIComponent(window.location.hash.slice(1));
@@ -42,7 +43,7 @@ export default function Project({ project }) {
   const columns = [{ items: tiles.slice(0, half) }, { items: tiles.slice(half) }];
 
   return (
-    <div style={{ "--title-color": palette[1], "--project-color": palette[1] }}>
+    <div style={{ "--title-color": palette[1], "--project-color": palette[1], "--project-dark": palette[3] }}>
       <PageTitle title={project.title} color={palette[1]} backLink />
 
       <section className="container">
@@ -82,6 +83,8 @@ export default function Project({ project }) {
           ))}
         </div>
       </section>
+
+      <ProjectArchive project={project} />
 
       <SocialLinks links={project.social} color={palette[1]} />
 

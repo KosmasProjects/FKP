@@ -22,6 +22,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const Przyjaciele = lazy(() => import("./pages/Przyjaciele"));
 const Wesprzyj = lazy(() => import("./pages/Wesprzyj"));
 const Kontakt = lazy(() => import("./pages/Kontakt"));
+const ArchiveDetail = lazy(() => import("./pages/ArchiveDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PAGES = {
@@ -38,6 +39,8 @@ const PAGES = {
   "/wesprzyj": { title: "Wesprzyj nas", Component: Wesprzyj },
   "/kontakt": { title: "Kontakt", Component: Kontakt },
 };
+
+const ARCHIVE_DETAILS = new Set(["pomnikipoznania", "ws44"]);
 
 // Stare adresy, które mogły zostać gdzieś udostępnione.
 const REDIRECTS = {
@@ -67,8 +70,12 @@ function resolve(path) {
     return { title: `${item.title} – ${item.site}`, Component: PressCopy, props: { item } };
   }
 
-  const [, slug, rest] = path.split("/");
+  const [, slug, rest, extra] = path.split("/");
   const project = projectBySlug[slug];
+  // Teksty przeniesione ze starych stron: /pomnikipoznania/<pomnik>, /ws44/<bohater-lub-artykul>
+  if (project && ARCHIVE_DETAILS.has(slug) && rest && !extra && /^[a-z0-9-]+$/.test(rest)) {
+    return { title: project.title, Component: ArchiveDetail, props: { project, slug: rest } };
+  }
   if (project) {
     // np. /ulicznikpoznanski/player/3 z poprzedniej wersji strony
     if (rest) return { redirect: `${project.path}${project.hasPodcasts ? "#podcasty" : ""}` };
