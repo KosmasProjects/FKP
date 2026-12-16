@@ -29,7 +29,11 @@ export default function Wesprzyj() {
               </>
             )}
           </dl>
-        ) : null}
+        ) : (
+          <p className="donation-soon">
+            Dane do wpłat i numer KRS do przekazania 1,5% podatku pojawią się tu wkrótce.
+          </p>
+        )}
 
         <p>
           Chcesz pomóc w inny sposób – jako wolontariusz, partner lub sponsor? Napisz do nas:{" "}

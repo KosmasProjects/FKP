@@ -1,6 +1,7 @@
 # Fundacja Kochania Poznania – strona
 
-Statyczna strona w React + Vite, bez backendu. Hostowana na GitHub Pages pod `/FKP/`.
+Statyczna strona w React + Vite, bez backendu. Działa na https://fundacjakochaniapoznania.pl
+(serwer cyber_Folks), podgląd na GitHub Pages pod `/FKP/`.
 
 ## Uruchomienie
 
@@ -59,7 +60,8 @@ scripts/
 ## Publikacja
 
 Push na `main` uruchamia `.github/workflows/deploy.yml`: lint, pobranie postów z Facebooka,
-build i wysyłka `dist/` przez FTP na serwer cyber_Folks (https://new.fundacjakochaniapoznania.pl).
+build i wysyłka `dist/` przez FTP na serwer cyber_Folks (https://fundacjakochaniapoznania.pl).
+Przy budowaniu powstają też `robots.txt` i `sitemap.xml`.
 Konfiguracja serwera i sekretów: [DEPLOY.md](DEPLOY.md).
 
 **Zacommituj `package-lock.json`** (powstaje po `npm install`) – workflow używa `npm ci`.

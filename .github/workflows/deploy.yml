@@ -20,11 +20,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      # Strona działa w głównym katalogu (new.fundacjakochaniapoznania.pl/).
+      # Strona działa w głównym katalogu domeny https://fundacjakochaniapoznania.pl/
       BASE_PATH: /
-      # Wersja testowa nie jest indeksowana przez Google.
-      # USUŃ tę linię (albo ustaw "0") po przeniesieniu na fundacjakochaniapoznania.pl!
-      NOINDEX: "1"
+      # Wersja docelowa – indeksowana przez Google (bez znacznika noindex).
+      # Dla wersji testowej (np. subdomeny new.) dopisz tu: NOINDEX: "1"
       # Wysyłka na serwer działa tylko, gdy ustawiono sekret FTP_SERVER.
       # Bez niego workflow tylko sprawdza, czy strona się buduje.
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -63,12 +62,14 @@ jobs:
           server-dir: ./
 
       # --- Podgląd na GitHub Pages: https://kosmasprojects.github.io/FKP/ ---------
-      # Osobny build pod ścieżkę /FKP/. Do usunięcia po przejściu na docelową domenę
-      # (usuń oba kroki poniżej).
+      # Osobny build pod ścieżkę /FKP/ (z noindex). Można zostawić jako podgląd
+      # albo usunąć oba kroki poniżej.
       - name: Build dla GitHub Pages (/FKP/)
         run: npm run build
         env:
           BASE_PATH: /FKP/
+          # Podgląd nie trafia do Google – liczy się tylko fundacjakochaniapoznania.pl.
+          NOINDEX: "1"
 
       - name: Publikacja na GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

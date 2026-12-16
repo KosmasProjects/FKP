@@ -98,6 +98,26 @@ export default function App() {
     document.title = route.title ? `${route.title} – ${site.name}` : site.name;
   }, [route.title]);
 
+  // Link kanoniczny i og:url – adres podstrony na docelowej domenie (bez kotwicy i parametrów).
+  useEffect(() => {
+    if (route.redirect) return;
+    const url = `${__SITE_URL__}${path === "/" ? "/" : path.replace(/\/$/, "")}`;
+    const set = (selector, create, attr) => {
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = create();
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, url);
+    };
+    set('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href");
+    set('meta[property="og:url"]', () => {
+      const meta = document.createElement("meta");
+      meta.setAttribute("property", "og:url");
+      return meta;
+    }, "content");
+  }, [path, route.redirect]);
+
   // Po zmianie podstrony przewiń na górę (albo do kotwicy z adresu).
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1);

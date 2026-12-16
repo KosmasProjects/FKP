@@ -1,4 +1,4 @@
-# Publikacja na cyber_Folks (new.fundacjakochaniapoznania.pl)
+# Publikacja na cyber_Folks (fundacjakochaniapoznania.pl)
 
 Są dwa sposoby – wystarczy wybrać jeden:
 
@@ -93,11 +93,28 @@ więc subdomena nie pojawi się w wynikach wyszukiwania.
 
 ## Przeniesienie na fundacjakochaniapoznania.pl
 
-1. Zrób kopię obecnej zawartości `public_html` głównej domeny.
-2. Utwórz konto FTP (lub zmień katalog istniejącego) na `domains/fundacjakochaniapoznania.pl/public_html`
-   i podmień sekrety `FTP_*`.
-3. Buduj przez `npm run build` (nie `build:new`), a w `.github/workflows/deploy.yml` **usuń linię `NOINDEX: "1"`**.
-4. W `index.html` możesz dodać `<link rel="canonical" href="https://fundacjakochaniapoznania.pl/">`.
+Od tej wersji workflow buduje stronę **docelową** (bez `noindex`, z `robots.txt` i `sitemap.xml`
+dla https://fundacjakochaniapoznania.pl). Podgląd na GitHub Pages nadal ma `noindex`.
+
+Kolejność ma znaczenie – najpierw serwer i sekrety, dopiero potem `git push`:
+
+1. **Kopia obecnej strony** – DirectAdmin → Menedżer plików →
+   `domains/fundacjakochaniapoznania.pl/public_html` → zaznacz wszystko → *Kompresuj* →
+   pobierz archiwum na komputer.
+2. **SSL** – w *Certyfikaty SSL* certyfikat musi obejmować `fundacjakochaniapoznania.pl`
+   i `www.fundacjakochaniapoznania.pl`.
+3. **Konto FTP** dla katalogu `domains/fundacjakochaniapoznania.pl/public_html`
+   (nowe albo zmień katalog konta `deploy`).
+4. **Sekrety GitHub** `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` – wpisz dane tego konta.
+5. **Uprzątnij `public_html`** – przenieś pliki starej strony do nowego katalogu
+   `_stara_strona` (zostaw `new`, `.well-known`, `cgi-bin`).
+6. **`git push`** (lub *Actions → Deploy → Run workflow*) i poczekaj na zielony znaczek.
+7. **Sprawdź**: strona główna, odświeżenie podstrony (F5), `/robots.txt`, `/sitemap.xml`,
+   przekierowanie z `www.` i `http://`.
+8. **Google Search Console** – dodaj domenę i zgłoś `https://fundacjakochaniapoznania.pl/sitemap.xml`.
+
+Powrót do starej strony: przenieś zawartość `_stara_strona` z powrotem do `public_html`
+(albo rozpakuj kopię z kroku 1).
 
 ## Gdy coś nie działa
 
