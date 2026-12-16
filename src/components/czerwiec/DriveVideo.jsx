@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { FaPlay } from "react-icons/fa6";
 
-// Film z Dysku Google. Odtwarzacz Google ładuje się dopiero po kliknięciu –
-// do tego czasu strona nie łączy się z Google i nic nie spowalnia.
+// Film z Dysku Google (video.id) albo z naszego serwera (video.src). Odtwarzacz ładuje się
+// dopiero po kliknięciu – do tego czasu strona nie pobiera filmu i nic nie spowalnia.
 export default function DriveVideo({ video }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className={`drive-video ${video.vertical ? "drive-video--vertical" : ""}`}>
       <div className="drive-video__frame">
-        {playing ? (
+        {playing && video.src ? (
+          <video src={video.src} poster={video.poster} controls autoPlay playsInline preload="auto" />
+        ) : playing ? (
           <iframe
             src={`https://drive.google.com/file/d/${video.id}/preview`}
             title={video.title}

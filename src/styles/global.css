@@ -2242,6 +2242,107 @@ button {
   background: linear-gradient(180deg, #f7eded, var(--color-bg));
 }
 
+/* Bloki Lazaretu na całą szerokość (wystawa, pamięć, spektakl) */
+.lazaret-wide {
+  margin-top: 56px;
+  padding: 56px 0;
+  background: linear-gradient(180deg, #f7eded, var(--color-bg) 85%);
+}
+
+.lazaret-wide .lazaret-subtitle,
+.lazaret-band .lazaret-subtitle {
+  margin-top: 36px;
+}
+
+.wide-block {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.wide-block__media {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.wide-block__media img {
+  display: block;
+  width: 100%;
+  transition: transform 0.4s;
+}
+
+.wide-block__media:hover img {
+  transform: scale(1.02);
+}
+
+.wide-block__media--video {
+  overflow: visible;
+}
+
+.wide-block__title {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--color-june);
+}
+
+.wide-block__subtitle {
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.wide-block__text > p:not(.wide-block__subtitle):not(.feature-card__kicker):not(.film-badge) {
+  margin: 0 0 12px;
+}
+
+.film-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-june);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.video-row--tight {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 210px));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.link-list--narrow {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.goniec,
+.interviews {
+  margin-top: 40px;
+}
+
+.interviews .muted {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 860px) {
+  .wide-block {
+    grid-template-columns: 1fr;
+  }
+}
+
 .feature-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2498,6 +2599,7 @@ button {
 }
 
 .drive-video iframe,
+.drive-video video,
 .drive-video__poster {
   position: absolute;
   inset: 0;

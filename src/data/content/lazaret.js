@@ -25,14 +25,14 @@ export const intro = [
   "Projektem „Powstańczy Lazaret ’56” zamknęliśmy obchody 70. rocznicy Poznańskiego Czerwca. Złożyły się na niego broszury i rozmowy z bohaterami tamtych dni, plenerowa wystawa na ogrodzeniu szpitala, przedstawienie, stanowiska rekonstrukcyjne, spacery oraz akcja pamięci na grobach powstańców czerwcowych.",
 ];
 
-export const heroGroups = ["Szpital Raszei", "Inne szpitale i ratownicy", "Robotnicy i tramwajarki", "Świadkowie i obrońcy pamięci"];
+export const heroGroups = ["Służba medyczna", "Tramwajarki", "Uczestnicy wydarzeń", "Świadkowie i obrońcy pamięci"];
 
 export const heroes = [
   {
     "slug": "granatowicz",
     "name": "dr Józef Granatowicz",
     "role": "dyrektor Szpitala Raszei",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Człowiek, który wiedział, co robić",
       "lead": "W opowieściach pracowników Raszei nazwisko dyrektora wraca przy sprawach pozornie mało bohaterskich: wolnych łóżkach, opatrunkach, jedzeniu, przydzielaniu zadań. Właśnie z tych drobnych decyzji wyłania się człowiek, który 28 czerwca 1956 roku wziął odpowiedzialność za cały szpital."
@@ -47,7 +47,7 @@ export const heroes = [
     "slug": "karon",
     "name": "dr Henryk Karoń",
     "role": "lekarz chirurg",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Z okien szpitala raszei",
       "lead": "Najpierw patrzył przez okno. Potem przy stole operacyjnym próbował ratować ludzi przynoszonych z ulicy. We wspomnieniu Henryka Karonia szczególnie porusza mnie chwila, w której widok miasta zmienia się w osobistą odpowiedzialność za pojedynczego człowieka."
@@ -62,7 +62,7 @@ export const heroes = [
     "slug": "sikorski",
     "name": "dr Maciej Sikorski",
     "role": "lekarz medycyny pracy",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Nie chciał być bohaterem",
       "lead": "W jego wspomnieniach jest miejsce na strach, niedokończone badanie i różę od pacjenta. Maciej Sikorski nie chciał upiększać swojego Czerwca. Właśnie dlatego chcę opowiedzieć o nim jako o człowieku, który przez trzy doby pomagał rannym."
@@ -77,7 +77,7 @@ export const heroes = [
     "slug": "cieslinski",
     "name": "dr Ireneusz Cieśliński",
     "role": "lekarz chirurg",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Z księgą przyjęć do sądu",
       "lead": "Gdy pojawili się pierwsi ranni, Ireneusz Cieśliński zbiegł na dół i przywołał dwie rejestratorki. Miały zapisywać nazwiska oraz godziny przyjęć. Potem wrócił do pracy chirurga. Nie wiedział jeszcze, że jesienią zabierze szpitalną księgę na salę sądową."
@@ -92,7 +92,7 @@ export const heroes = [
     "slug": "sliwinski",
     "name": "dr Bolesław Śliwiński",
     "role": "lekarz chirurg",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Po drugiej stronie barykady",
       "lead": "Od Raszei do gmachu Urzędu Bezpieczeństwa było niedaleko. 28 czerwca 1956 roku kilka minut drogi oznaczało jednak przejście przez teren walk. Bolesław Śliwiński poszedł tam jako lekarz, do ludzi potrzebujących pomocy, choć instytucja budziła gniew i strach Poznaniaków."
@@ -107,7 +107,7 @@ export const heroes = [
     "slug": "banasiak",
     "name": "Aleksandra Banasiak",
     "role": "siostra Awana",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Dzień wolny siostry awany",
       "lead": "28 czerwca 1956 roku Aleksandra Banasiak miała wolne. Chciała obejrzeć sklepy, trochę pochodzić po Poznaniu i odebrać ojca z dworca. Gdy później usłyszała wołania rannych, włożyła fartuch. Jej najważniejszy dyżur zaczął się w dniu, w którym nie planowała pracować."
@@ -122,7 +122,7 @@ export const heroes = [
     "slug": "kozlowska",
     "name": "Aleksandra Kozłowska-Siejek",
     "role": "laborantka i sanitariuszka",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Do dziś pamiętam jego twarz",
       "lead": "Aleksandra Kozłowska miała osiemnaście lat i pracowała w Raszei jako pomoc laboratoryjna. Nie była jeszcze wykwalifikowaną pielęgniarką. Gdy 28 czerwca 1956 roku zaczęto wołać o pomoc, wyszła z koleżankami po rannych. Bała się, ale wracała na ulicę."
@@ -137,7 +137,7 @@ export const heroes = [
     "slug": "pawlowska",
     "name": "Zofia Pawłowska-Bartoszewska",
     "role": "pielęgniarka",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Pacjentka, która wróciła do pracy",
       "lead": "Zofia Pawłowska miała odpoczywać. Trzy dni wcześniej usunięto jej migdałki i nadal leżała na laryngologii Szpitala Raszei. 28 czerwca 1956 roku sama była pacjentką. Po kilku godzinach włożyła jednak pielęgniarski mundur i poszła do rannych."
@@ -157,7 +157,7 @@ export const heroes = [
     "slug": "gorczyca",
     "name": "Barbara Gorczyca",
     "role": "kierowniczka laboratorium",
-    "group": "Szpital Raszei",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Została do niedzieli",
       "lead": "Barbara Gorczyca miała rozpocząć pracę o ósmej. Gdy 28 czerwca 1956 roku wyszła na balkon przy Chłapowskiego, zobaczyła robotników idących od Cegielskiego. Chwyciła torebkę i ruszyła do szpitala. Nie wiedziała jeszcze, że wróci dopiero w niedzielę."
@@ -169,25 +169,10 @@ export const heroes = [
     }
   },
   {
-    "slug": "kapelski",
-    "name": "Bogumił Kapelski",
-    "role": "kierownik kadr Szpitala Raszei",
-    "group": "Szpital Raszei",
-    "brochure": {
-      "title": "Przy telefonie dyrektora",
-      "lead": "Bogumił Kapelski nie operował. Kierował kadrami Szpitala Raszei, znał pracowników i miał kontakty w urzędach. 28 czerwca 1956 roku zrobił wiele, żeby inni mogli leczyć: zdobywał wiadomości, zaopatrzenie i pomoc dla szpitala."
-    },
-    "interview": {
-      "slug": "kapelski",
-      "title": "„Czterdzieści lat byłem kadrowym u Raszei”",
-      "pages": 21
-    }
-  },
-  {
     "slug": "laskowska",
     "name": "s. Gertruda Laskowska",
     "role": "szarytka, pielęgniarka izby przyjęć Szpitala Przemienienia Pańskiego",
-    "group": "Inne szpitale i ratownicy",
+    "group": "Służba medyczna",
     "brochure": {
       "title": "Przy drzwiach izby przyjęć",
       "lead": "Siostra Gertruda Laskowska pełniła 28 czerwca 1956 roku dyżur w izbie przyjęć Szpitala Przemienienia Pańskiego przy ulicy Długiej. Do niej trafiali ludzie przywożeni z ulic Poznania. Opatrywała rannych, pomagała kierować ich do dalszego leczenia, odpowiadała na pytania rodzin. Wkrótce musiała także chronić pacjentów przed aresztowaniem."
@@ -200,31 +185,10 @@ export const heroes = [
     }
   },
   {
-    "slug": "imielinski",
-    "name": "Zdzisław Imieliński",
-    "role": "mechanik, kierowca improwizowanej karetki",
-    "group": "Inne szpitale i ratownicy",
-    "interview": {
-      "slug": "imielinski",
-      "title": "„Nie miałem karetki. Miałem klucze”",
-      "pages": 18
-    }
-  },
-  {
-    "slug": "matyja",
-    "name": "Stanisław Matyja",
-    "role": "stolarz z Zakładów Cegielskiego",
-    "group": "Robotnicy i tramwajarki",
-    "brochure": {
-      "title": "Stolarz, który powiedział nie",
-      "lead": "Kiedy 28 czerwca 1956 roku Stanisław Matyja przebierał się w zakładowej szatni, przybiegli po niego koledzy. Przy przesuwnicy czekali robotnicy. Wiedzieli, kogo wołają: stolarza, który wcześniej upominał się o ich wynagrodzenia i nie bał się spierać z dyrekcją. Zanim został jednym z przywódców pochodu, zdobył zaufanie ludzi pracujących obok niego."
-    }
-  },
-  {
     "slug": "przybylek",
     "name": "Helena Przybyłek",
     "role": "tramwajarka z Poznania",
-    "group": "Robotnicy i tramwajarki",
+    "group": "Tramwajarki",
     "brochure": {
       "title": "Dziewczyna, która uciekła ze wsi",
       "lead": "Helena Przybyłek wyjechała do Poznania, żeby samodzielnie ułożyć sobie życie. Praca w tramwajach, służbowy mundur i pokój na Grudzieńcu były początkiem tej samodzielności. 28 czerwca 1956 roku miała dwadzieścia lat. Wyszła do pracy, a kilka godzin później leżała na ulicy Kochanowskiego z przestrzelonymi nogami."
@@ -234,7 +198,7 @@ export const heroes = [
     "slug": "sobanska",
     "name": "Stanisława Sobańska",
     "role": "tramwajarka z Poznania",
-    "group": "Robotnicy i tramwajarki",
+    "group": "Tramwajarki",
     "brochure": {
       "title": "Niosła flagę. nie mogła zapomnieć",
       "lead": "Stanisława Sobańska wysiadła z tramwaju na ulicy Dąbrowskiego i dołączyła do robotniczego pochodu. Była młodą konduktorką, jedną z wielu osób, które tego ranka przerwały pracę. Kilka godzin później trzymała biało-czerwoną flagę przed Urzędem Bezpieczeństwa. Strzały raniły ją w nogę. Najcięższe obrażenia miała jednak odnieść dopiero podczas śledztwa."
@@ -244,17 +208,27 @@ export const heroes = [
     "slug": "kapturska",
     "name": "Maria Kapturska",
     "role": "tramwajarka z Poznania",
-    "group": "Robotnicy i tramwajarki",
+    "group": "Tramwajarki",
     "brochure": {
       "title": "Upomniała się o sprawiedliwość",
       "lead": "Maria Kapturska uniknęła kul na ulicy Kochanowskiego. Kilka dni później została jednak zatrzymana i pobita podczas przesłuchań. Kiedy wyszła na wolność, upomniała się o ukaranie funkcjonariuszy. Państwo potwierdziło, że stosowano wobec niej przemoc, ale sprawców nie ukarało. To właśnie ten dalszy ciąg jej czerwcowej historii szczególnie chciałbym przypomnieć."
     }
   },
   {
+    "slug": "matyja",
+    "name": "Stanisław Matyja",
+    "role": "stolarz z Zakładów Cegielskiego",
+    "group": "Uczestnicy wydarzeń",
+    "brochure": {
+      "title": "Stolarz, który powiedział nie",
+      "lead": "Kiedy 28 czerwca 1956 roku Stanisław Matyja przebierał się w zakładowej szatni, przybiegli po niego koledzy. Przy przesuwnicy czekali robotnicy. Wiedzieli, kogo wołają: stolarza, który wcześniej upominał się o ich wynagrodzenia i nie bał się spierać z dyrekcją. Zanim został jednym z przywódców pochodu, zdobył zaufanie ludzi pracujących obok niego."
+    }
+  },
+  {
     "slug": "kulas",
     "name": "Janusz Kulas",
     "role": "uczestnik walk, oskarżony w procesie dziesięciu",
-    "group": "Robotnicy i tramwajarki",
+    "group": "Uczestnicy wydarzeń",
     "brochure": {
       "title": "Chłopak z transparentem",
       "lead": "Janusz Kulas miał dziewiętnaście lat i pracował jako kierowca. 28 czerwca 1956 roku namówił kolegów do wyjścia na ulicę i stanął na czele grupy demonstrantów. Kilka miesięcy później siedział na ławie oskarżonych. Władza chciała pokazać przywódcę chuliganów. On opowiadał przed sądem o biciu, którym wymuszono jego zeznania."
@@ -264,17 +238,26 @@ export const heroes = [
     "slug": "suwart",
     "name": "Jan Suwart",
     "role": "uczestnik walk, oskarżony w procesie dziewięciu",
-    "group": "Robotnicy i tramwajarki",
+    "group": "Uczestnicy wydarzeń",
     "brochure": {
       "title": "Oskarżony, który oskarżył system",
       "lead": "Jan Suwart znał gmach Urzędu Bezpieczeństwa przy Kochanowskiego. Pracował tam jego ojciec, przedwojenny komunista. 28 czerwca 1956 roku Jan zobaczył, jak z tego budynku strzela się do demonstrantów. Włączył się do walki. Kilka miesięcy później, już jako oskarżony, opowiedział przed sądem o krzywdach wyrządzonych jego rodzinie przez tę samą władzę."
     }
   },
   {
-    "slug": "strzalkowski",
-    "name": "Romek Strzałkowski",
-    "role": "najmłodsza ofiara Poznańskiego Czerwca",
-    "group": "Robotnicy i tramwajarki"
+    "slug": "kapelski",
+    "name": "Bogumił Kapelski",
+    "role": "kierownik kadr Szpitala Raszei",
+    "group": "Świadkowie i obrońcy pamięci",
+    "brochure": {
+      "title": "Przy telefonie dyrektora",
+      "lead": "Bogumił Kapelski nie operował. Kierował kadrami Szpitala Raszei, znał pracowników i miał kontakty w urzędach. 28 czerwca 1956 roku zrobił wiele, żeby inni mogli leczyć: zdobywał wiadomości, zaopatrzenie i pomoc dla szpitala."
+    },
+    "interview": {
+      "slug": "kapelski",
+      "title": "„Czterdzieści lat byłem kadrowym u Raszei”",
+      "pages": 21
+    }
   },
   {
     "slug": "naganowski",
@@ -305,10 +288,30 @@ export const heroes = [
       "title": "Skazany za poezję",
       "lead": "Konrad Doberschuetz opisał Czerwiec jako świadek i poeta. Widział maszerujących robotników, a potem napisał kołysankę dla Romka Strzałkowskiego. Za ten wiersz i inne utwory stanął przed sądem. W 1959 roku usłyszał wyrok trzech lat więzienia. Jego pisanie uznano za zbrodnię przeciwko państwu."
     }
+  },
+  {
+    "slug": "imielinski",
+    "name": "Zdzisław Imieliński",
+    "role": "mechanik, kierowca improwizowanej karetki",
+    "group": null,
+    "interview": {
+      "slug": "imielinski",
+      "title": "„Nie miałem karetki. Miałem klucze”",
+      "pages": 18
+    }
+  },
+  {
+    "slug": "strzalkowski",
+    "name": "Romek Strzałkowski",
+    "role": "najmłodsza ofiara Poznańskiego Czerwca",
+    "group": null
   }
 ];
 
 export const heroBySlug = Object.fromEntries(heroes.map((hero) => [hero.slug, hero]));
+
+// Bohaterowie pokazywani na kartach (w kolejności grup). Osoby bez grupy mają tylko własną podstronę.
+export const shownHeroes = heroGroups.flatMap((group) => heroes.filter((hero) => hero.group === group));
 
 export const brochureBook = (hero) => ({
   title: `${hero.name} – broszura „${hero.brochure.title}”`,
@@ -384,6 +387,10 @@ const photoSet = (list) => list.map(([name, width, height]) => ({ src: asset(`fo
 export const photos = {
   piknik: photoSet([["piknik-01", 1100, 734], ["piknik-02", 1100, 734], ["piknik-03", 1100, 734], ["piknik-04", 1100, 734], ["piknik-05", 1100, 734], ["piknik-06", 1100, 734], ["piknik-07", 1100, 734], ["piknik-08", 1100, 734], ["piknik-09", 1100, 734], ["piknik-10", 1100, 734], ["piknik-11", 1100, 734], ["piknik-12", 1100, 734], ["piknik-13", 1100, 734], ["piknik-14", 1100, 734], ["piknik-15", 1100, 734], ["piknik-16", 1100, 734], ["piknik-17", 1100, 734], ["piknik-18", 1100, 739]]),
   wystawa: photoSet([["wystawa-01", 1100, 734], ["wystawa-02", 1100, 734], ["wystawa-03", 1100, 734], ["wystawa-04", 1100, 734], ["wystawa-05", 1100, 734], ["wystawa-06", 1100, 734]]),
+  grobySprzatanie: photoSet([["groby-sprzatanie-01", 1100, 825], ["groby-sprzatanie-02", 619, 1100], ["groby-sprzatanie-03", 768, 1024], ["groby-sprzatanie-04", 825, 1100], ["groby-sprzatanie-05", 1100, 825], ["groby-sprzatanie-06", 825, 1100], ["groby-sprzatanie-07", 825, 1100], ["groby-sprzatanie-08", 825, 1100], ["groby-sprzatanie-09", 825, 1100], ["groby-sprzatanie-10", 825, 1100]]),
+  grobyZnicze: photoSet([["groby-znicze-01", 825, 1100], ["groby-znicze-02", 768, 1024], ["groby-znicze-03", 1024, 768], ["groby-znicze-04", 768, 1024], ["groby-znicze-05", 825, 1100], ["groby-znicze-06", 619, 1100], ["groby-znicze-07", 825, 1100], ["groby-znicze-08", 619, 1100], ["groby-znicze-09", 825, 1100], ["groby-znicze-10", 825, 1100], ["groby-znicze-11", 825, 1100], ["groby-znicze-12", 768, 1024]]),
+  bimba: photoSet([["bimba-01", 825, 1100], ["bimba-02", 825, 1100], ["bimba-03", 825, 1100], ["bimba-04", 825, 1100]]),
+  proby: photoSet([["proby-01", 1024, 768], ["proby-02", 768, 1024], ["proby-03", 768, 1024], ["proby-04", 768, 1024], ["proby-05", 768, 1024], ["proby-06", 768, 1024], ["proby-07", 768, 1024]]),
   spektakl: photoSet([["spektakl-01", 1100, 825], ["spektakl-02", 1100, 825], ["spektakl-03", 1100, 825], ["spektakl-04", 1100, 825], ["spektakl-05", 1100, 825], ["spektakl-06", 1100, 825], ["spektakl-07", 1100, 825], ["spektakl-08", 1100, 825]]),
 };
 
@@ -392,6 +399,23 @@ export const videos = {
   relacja: { id: "1ZreYMybLL7YWxy_Ove-umReNJ8GWztST", title: "Rolka – relacja z pikniku", poster: asset("filmy/rolka-relacja.webp"), vertical: true },
   aktorzy: { id: "1_fxzeAZ3pEFusN4OfNKi0zeYP_wm3Jaz", title: "Rolka – aktorzy zapraszają", poster: asset("filmy/rolka-aktorzy.webp"), vertical: true },
   lekarz: { id: "1ukOyCKY71cxqu3RhAA3EtaLWzVslkNBk", title: "Rolka – „Cześć, witam”", poster: asset("filmy/rolka-lekarz.webp"), vertical: true },
+  // Rolki nagrane przez Pawła Cieliczkę w Szpitalu Raszei – pliki na naszym serwerze.
+  banasiak: { src: asset("filmy/rolka-banasiak.mp4"), title: "Aleksandra „Awana” Banasiak – misja sanitariuszki", poster: asset("filmy/rolka-banasiak.webp"), vertical: true },
+  strzalkowski: { src: asset("filmy/rolka-strzalkowski.mp4"), title: "Romek Strzałkowski w szpitalnej księdze", poster: asset("filmy/rolka-strzalkowski.webp"), vertical: true },
+  zaproszenie: { src: asset("filmy/rolka-zaproszenie.mp4"), title: "28 czerwca 1956 w Szpitalu Raszei – zaproszenie na piknik", poster: asset("filmy/rolka-zaproszenie.webp"), vertical: true },
+  bimba: { src: asset("filmy/bimba-tramwaj.mp4"), title: "„Bimbą w historię” – w tramwaju", poster: asset("filmy/bimba-tramwaj.webp"), vertical: false },
+};
+
+// Rolki-zaproszenia na piknik, w kolejności na stronie.
+export const invitations = [videos.zaproszenie, videos.banasiak, videos.strzalkowski, videos.aktorzy, videos.lekarz];
+
+// --- Bimbą w historię ---
+export const bimba = {
+  title: "Bimbą w historię ’56",
+  text: [
+    "Przed piknikiem zabraliśmy historię Szpitala Raszei do poznańskich tramwajów. Uczestnicy akcji w lekarskich fartuchach i strojach z epoki rozmawiali z pasażerami na przystankach i w wagonach, opowiadali o ludziach, którzy 28 czerwca 1956 roku ratowali rannych, i zapraszali na „Powstańczy Lazaret ’56”.",
+  ],
+  more: "/bimbawhistorie",
 };
 
 export const recordings = [
@@ -507,3 +531,21 @@ export const media = [
   { outlet: "Goniec Poznański", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Tramwaje", items: [{ title: "Akcja „Bimbą w historię” w poznańskich tramwajach" }] },
 ];
+
+// Kolejność redakcji w „Mediach o nas” (wg planu do sprawozdania). „Goniec Poznański” pokazujemy
+// przy akcji „Bimbą w historię”, a akcję w tramwajach – w jej własnym bloku.
+const MEDIA_ORDER = [
+  "Głos Wielkopolski",
+  "Radio Poznań",
+  "miastopoznaj.pl",
+  "Centrum Inicjatyw Senioralnych",
+  "Sukces po poznańsku",
+  "wpoznaniu.pl",
+  "Radio Afera",
+  "Senioralny Poznań",
+  "McRadio",
+  "Radio Emaus",
+  "Facebook",
+];
+export const mediaGroups = MEDIA_ORDER.map((outlet) => media.find((group) => group.outlet === outlet)).filter(Boolean);
+export const goniec = media.find((group) => group.outlet === "Goniec Poznański");

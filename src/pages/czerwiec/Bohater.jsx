@@ -3,7 +3,7 @@ import { FaArrowLeft, FaArrowRight, FaBookOpen, FaFilm, FaMicrophoneLines, FaNew
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import BookViewer from "../../components/BookViewer";
-import { heroes, heroCover, heroArticle, brochureBook, interviewBook } from "../../data/content/lazaret";
+import { shownHeroes as heroes, heroCover, heroArticle, brochureBook, interviewBook } from "../../data/content/lazaret";
 
 function Viewer({ book }) {
   const [page, setPage] = useState(1);
@@ -44,6 +44,7 @@ function Article({ hero }) {
 }
 
 export default function Bohater({ hero }) {
+  // Osoba spoza kart (bez grupy) – strzałki prowadzą do pierwszego i ostatniego bohatera.
   const index = heroes.indexOf(hero);
   const prev = heroes[(index - 1 + heroes.length) % heroes.length];
   const next = heroes[(index + 1) % heroes.length];

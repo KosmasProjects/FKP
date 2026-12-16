@@ -1,4 +1,4 @@
-import { FaArrowRight, FaCalendarDays, FaClock, FaLocationDot, FaUpRightFromSquare } from "react-icons/fa6";
+import { FaArrowRight, FaCalendarDays, FaClock, FaFilm, FaLocationDot, FaUpRightFromSquare } from "react-icons/fa6";
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import HeroCard from "../../components/czerwiec/HeroCard";
@@ -17,10 +17,16 @@ import {
   recordings,
   stations,
   walks,
-  memory,
-  media,
+  mediaGroups,
+  invitations,
+  bimba,
+  goniec,
+  shownHeroes,
 } from "../../data/content/lazaret";
 import { pressByUrl } from "../../data/content/prasa";
+
+const GLOS_WYSTAWA = "https://gloswielkopolski.pl/kule-wpadaly-do-sal-operacyjnych-w-szpitalu-raszei-poznanski-czerwiec-56-opowiadaja-ci-ktorzy-ratowali-zycie/ar/c1p2-29443957";
+const RADIO_BIMBA = "https://www.radiopoznan.fm/patronaty/bimba-w-historie-w-poznanskich-tramwajach";
 
 // Dodatkowe odnośniki pod pozycją: kopia tekstu u nas i kopia w Internet Archive.
 function ItemExtras({ item }) {
@@ -123,35 +129,106 @@ export default function Lazaret() {
         ))}
       </section>
 
-      <section className="section lazaret-band">
-        <div className="container feature-pair">
-          <Link to="/czerwiec56/wystawa" className="feature-card">
-            <img src={asset("wystawa/02-min.webp")} alt="" loading="lazy" decoding="async" />
-            <div className="feature-card__body">
+      <section id="wystawa" className="section lazaret-wide">
+        <div className="container">
+          <div className="wide-block">
+            <Link to="/czerwiec56/wystawa" className="wide-block__media" aria-label="Zobacz wystawę – wszystkie plansze">
+              <img src={asset("wystawa/01-min.webp")} alt={`Plansza tytułowa wystawy „${exhibition.title}”`} loading="lazy" decoding="async" />
+            </Link>
+            <div className="wide-block__text">
               <p className="feature-card__kicker">Wystawa plenerowa</p>
-              <h2 className="feature-card__title">„{exhibition.title}”</h2>
-              <p>{exhibition.subtitle}. Wszystkie plansze z ogrodzenia Szpitala Raszei – do obejrzenia i pobrania.</p>
-              <span className="feature-card__more">
-                Opis, plansze i fotorelacja <FaArrowRight aria-hidden="true" />
-              </span>
+              <h2 className="wide-block__title">„{exhibition.title}”</h2>
+              <p className="wide-block__subtitle">{exhibition.subtitle}</p>
+              <p>{exhibition.description[1]}</p>
+              <div className="button-row">
+                <Link to="/czerwiec56/wystawa" className="button button--june">
+                  Zobacz wystawę
+                </Link>
+                <a href={GLOS_WYSTAWA} target="_blank" rel="noopener noreferrer" className="button">
+                  Rozmowa o wystawie w „Głosie Wielkopolskim” <FaUpRightFromSquare aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </Link>
-          <Link to="/czerwiec56/przedstawienie" className="feature-card">
-            <img src={photos.spektakl[1].thumb} alt="" loading="lazy" decoding="async" />
-            <div className="feature-card__body">
-              <p className="feature-card__kicker">Przedstawienie plenerowe</p>
-              <h2 className="feature-card__title">„{play.title}”</h2>
-              <p>{play.description[0]}</p>
-              <span className="feature-card__more">
-                Film, fotorelacja i treść sztuki <FaArrowRight aria-hidden="true" />
-              </span>
+          </div>
+          <h3 className="lazaret-subtitle">Fotorelacja z wystawy</h3>
+          <Gallery photos={photos.wystawa} label="Fotorelacja z wystawy na ogrodzeniu Szpitala Raszei" />
+        </div>
+      </section>
+
+      <section id="spacery" className="container section">
+        <h2 className="section__title">Czerwcowe spacery</h2>
+        <ul className="link-list link-list--narrow">
+          {walks.map((item) => (
+            <li key={item.title}>
+              <ItemLink item={item} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="pamiec" className="section lazaret-wide">
+        <div className="container">
+          <h2 className="section__title">Pamięć o ofiarach</h2>
+          <p className="section__intro">
+            Odwiedziliśmy groby ofiar i uczestników Poznańskiego Czerwca – posprzątaliśmy je, zapaliliśmy znicze i spisaliśmy, gdzie spoczywają.
+          </p>
+          <p className="center">
+            <Link to="/czerwiec56/groby" className="button button--june">
+              Spis odwiedzonych grobów
+            </Link>
+          </p>
+          <h3 className="lazaret-subtitle">Sprzątanie grobów</h3>
+          <Gallery photos={photos.grobySprzatanie} label="Sprzątanie grobów ofiar Poznańskiego Czerwca" limit={8} />
+          <h3 className="lazaret-subtitle">Znicze na grobach bohaterów Czerwca ’56</h3>
+          <Gallery photos={photos.grobyZnicze} label="Odwiedziny grobów ofiar Poznańskiego Czerwca" limit={8} />
+        </div>
+      </section>
+
+      <section id="zaproszenia" className="container section">
+        <h2 className="section__title">Zaproszenia na piknik</h2>
+        <p className="section__intro">Krótkie filmy, którymi zapraszaliśmy na „Powstańczy Lazaret ’56” – nagrane w Szpitalu Raszei i na jego dziedzińcu.</p>
+        <div className="video-row video-row--tight">
+          {invitations.map((video) => (
+            <DriveVideo key={video.title} video={video} />
+          ))}
+        </div>
+      </section>
+
+      <section id="bimba" className="section lazaret-band">
+        <div className="container">
+          <h2 className="section__title">„{bimba.title}”</h2>
+          <div className="section__intro">
+            {bimba.text.map((paragraph) => (
+              <p key={paragraph.slice(0, 30)}>{paragraph}</p>
+            ))}
+            <p>
+              <a href={RADIO_BIMBA} target="_blank" rel="noopener noreferrer">
+                Radio Poznań o akcji <FaUpRightFromSquare aria-hidden="true" />
+              </a>{" "}
+              · <Link to={bimba.more}>Więcej o programie „Bimbą w historię”</Link>
+            </p>
+          </div>
+          <Gallery photos={photos.bimba} label="Akcja „Bimbą w historię” w poznańskich tramwajach" />
+          <div className="video-row">
+            <DriveVideo video={videos.bimba} />
+          </div>
+          {goniec && (
+            <div className="goniec">
+              <h3 className="lazaret-subtitle">{goniec.outlet}</h3>
+              <ul className="link-list link-list--narrow">
+                {goniec.items.map((item) => (
+                  <li key={item.title}>
+                    <ItemLink item={item} />
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Link>
+          )}
         </div>
       </section>
 
       <section id="rekonstrukcje" className="container section">
-        <h2 className="section__title">Stanowiska i działania rekonstrukcyjne</h2>
+        <h2 className="section__title">Piknik: stanowiska rekonstrukcyjne</h2>
         <ul className="station-grid">
           {stations.map((station) => (
             <li key={station.title} className="station">
@@ -170,31 +247,67 @@ export default function Lazaret() {
         <Gallery photos={photos.piknik} label="Fotorelacja z pikniku Powstańczy Lazaret ’56" limit={12} />
         <div className="video-row">
           <DriveVideo video={videos.relacja} />
-          <DriveVideo video={videos.aktorzy} />
-          <DriveVideo video={videos.lekarz} />
         </div>
+        <h3 id="nagrania" className="lazaret-subtitle">Relacje Radia Poznań z pikniku</h3>
+        <ul className="audio-list">
+          {recordings
+            .filter((rec) => rec.src.includes("piknik-raszei"))
+            .map((rec) => (
+              <li key={rec.src}>
+                <p>
+                  {rec.title} <span className="muted">({rec.duration})</span>
+                </p>
+                <audio controls preload="none" src={rec.src} />
+              </li>
+            ))}
+        </ul>
       </section>
 
-      <section id="spacery" className="container section">
-        <div className="link-columns">
-          <div>
-            <h2 className="section__title section__title--left">Czerwcowe spacery</h2>
-            <ul className="link-list">
-              {walks.map((item) => (
-                <li key={item.title}>
-                  <ItemLink item={item} />
-                </li>
+      <section id="spektakl" className="section lazaret-wide">
+        <div className="container">
+          <div className="wide-block wide-block--film">
+            <div className="wide-block__media wide-block__media--video">
+              <DriveVideo video={videos.spektakl} />
+            </div>
+            <div className="wide-block__text">
+              <p className="film-badge">
+                <FaFilm aria-hidden="true" /> Film
+              </p>
+              <h2 className="wide-block__title">„{play.title}”</h2>
+              <p className="wide-block__subtitle">Przedstawienie plenerowe · {play.author}</p>
+              {play.description.map((paragraph) => (
+                <p key={paragraph.slice(0, 30)}>{paragraph}</p>
               ))}
-            </ul>
+              <div className="button-row">
+                <Link to="/czerwiec56/przedstawienie" className="button button--june">
+                  Treść sztuki i więcej zdjęć
+                </Link>
+              </div>
+            </div>
           </div>
-          <div id="pamiec">
-            <h2 className="section__title section__title--left">Pamięć o ofiarach</h2>
-            <ul className="link-list">
-              {memory.map((item) => (
-                <li key={item.title}>
-                  <ItemLink item={item} />
-                </li>
-              ))}
+          <h3 className="lazaret-subtitle">Fotorelacja ze spektaklu</h3>
+          <Gallery photos={photos.spektakl} label="Fotorelacja ze spektaklu" />
+          <h3 className="lazaret-subtitle">Przygotowania i próby</h3>
+          <Gallery photos={photos.proby} label="Przygotowania i próby do spektaklu" />
+
+          <div id="wywiady" className="interviews">
+            <h3 className="lazaret-subtitle">Wywiady nieautoryzowane</h3>
+            <p className="muted">
+              Rozmowy reporterskie z aktorami, którzy wcielili się w bohaterów projektu. Nagrania pojawią się tu wkrótce – poniżej scenariusze rozmów.
+            </p>
+            <ul className="link-list link-list--compact">
+              {shownHeroes
+                .concat(heroes.filter((hero) => !hero.group))
+                .filter((hero) => hero.interview)
+                .map((hero) => (
+                  <li key={hero.slug}>
+                    <Link to={`/czerwiec56/bohaterowie/${hero.slug}`} className="link-list__link">
+                      <span>{hero.name}</span>
+                      <small>{hero.interview.title}</small>
+                      <FaArrowRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
         </div>
@@ -208,7 +321,7 @@ export default function Lazaret() {
           </Link>
         </p>
         <div className="media-grid">
-          {media.map((group) => (
+          {mediaGroups.map((group) => (
             <div key={group.outlet} className="media-group">
               <h3>{group.outlet}</h3>
               {group.note && <p className="muted">{group.note}</p>}
@@ -224,9 +337,11 @@ export default function Lazaret() {
           ))}
         </div>
 
-        <h3 id="nagrania" className="lazaret-subtitle">Nagrania radiowe</h3>
+        <h3 className="lazaret-subtitle">Rozmowy radiowe</h3>
         <ul className="audio-list">
-          {recordings.map((rec) => (
+          {recordings
+            .filter((rec) => !rec.src.includes("piknik-raszei"))
+            .map((rec) => (
             <li key={rec.src}>
               <p>
                 {rec.title} <span className="muted">({rec.duration})</span>
