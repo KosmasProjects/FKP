@@ -2323,6 +2323,10 @@ button {
   margin-top: 24px;
 }
 
+.video-row--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 420px));
+}
+
 .link-list--narrow {
   max-width: 720px;
   margin-inline: auto;

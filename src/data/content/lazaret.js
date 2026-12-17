@@ -387,6 +387,8 @@ const photoSet = (list) => list.map(([name, width, height]) => ({ src: asset(`fo
 export const photos = {
   piknik: photoSet([["piknik-01", 1100, 734], ["piknik-02", 1100, 734], ["piknik-03", 1100, 734], ["piknik-04", 1100, 734], ["piknik-05", 1100, 734], ["piknik-06", 1100, 734], ["piknik-07", 1100, 734], ["piknik-08", 1100, 734], ["piknik-09", 1100, 734], ["piknik-10", 1100, 734], ["piknik-11", 1100, 734], ["piknik-12", 1100, 734], ["piknik-13", 1100, 734], ["piknik-14", 1100, 734], ["piknik-15", 1100, 734], ["piknik-16", 1100, 734], ["piknik-17", 1100, 734], ["piknik-18", 1100, 739]]),
   wystawa: photoSet([["wystawa-01", 1100, 734], ["wystawa-02", 1100, 734], ["wystawa-03", 1100, 734], ["wystawa-04", 1100, 734], ["wystawa-05", 1100, 734], ["wystawa-06", 1100, 734]]),
+  otwarcie: photoSet([["otwarcie-01", 962, 722], ["otwarcie-02", 1100, 825], ["otwarcie-03", 1100, 825], ["otwarcie-04", 1100, 825], ["otwarcie-05", 1100, 825], ["otwarcie-06", 1100, 825], ["otwarcie-07", 1100, 825], ["otwarcie-08", 1100, 825], ["otwarcie-09", 1100, 825], ["otwarcie-10", 825, 1100], ["otwarcie-11", 1100, 825], ["otwarcie-12", 1100, 825]]),
+  plansze: photoSet([["plansze-01", 1100, 825], ["plansze-02", 1100, 825], ["plansze-03", 1100, 825], ["plansze-04", 1100, 825], ["plansze-05", 1100, 825], ["plansze-06", 1100, 825], ["plansze-07", 1100, 825], ["plansze-08", 1100, 825], ["plansze-09", 1100, 825], ["plansze-10", 1100, 825], ["plansze-11", 1100, 825], ["plansze-12", 1100, 825]]),
   grobySprzatanie: photoSet([["groby-sprzatanie-01", 1100, 825], ["groby-sprzatanie-02", 619, 1100], ["groby-sprzatanie-03", 768, 1024], ["groby-sprzatanie-04", 825, 1100], ["groby-sprzatanie-05", 1100, 825], ["groby-sprzatanie-06", 825, 1100], ["groby-sprzatanie-07", 825, 1100], ["groby-sprzatanie-08", 825, 1100], ["groby-sprzatanie-09", 825, 1100], ["groby-sprzatanie-10", 825, 1100]]),
   grobyZnicze: photoSet([["groby-znicze-01", 825, 1100], ["groby-znicze-02", 768, 1024], ["groby-znicze-03", 1024, 768], ["groby-znicze-04", 768, 1024], ["groby-znicze-05", 825, 1100], ["groby-znicze-06", 619, 1100], ["groby-znicze-07", 825, 1100], ["groby-znicze-08", 619, 1100], ["groby-znicze-09", 825, 1100], ["groby-znicze-10", 825, 1100], ["groby-znicze-11", 825, 1100], ["groby-znicze-12", 768, 1024]]),
   bimba: photoSet([["bimba-01", 825, 1100], ["bimba-02", 825, 1100], ["bimba-03", 825, 1100], ["bimba-04", 825, 1100]]),
@@ -403,6 +405,8 @@ export const videos = {
   banasiak: { src: asset("filmy/rolka-banasiak.mp4"), title: "Aleksandra „Awana” Banasiak – misja sanitariuszki", poster: asset("filmy/rolka-banasiak.webp"), vertical: true },
   strzalkowski: { src: asset("filmy/rolka-strzalkowski.mp4"), title: "Romek Strzałkowski w szpitalnej księdze", poster: asset("filmy/rolka-strzalkowski.webp"), vertical: true },
   zaproszenie: { src: asset("filmy/rolka-zaproszenie.mp4"), title: "28 czerwca 1956 w Szpitalu Raszei – zaproszenie na piknik", poster: asset("filmy/rolka-zaproszenie.webp"), vertical: true },
+  czolgRusza: { src: asset("filmy/czolg-rusza.mp4"), title: "Otwarcie wystawy – czołg rusza", poster: asset("filmy/czolg-rusza.webp") },
+  czolgLaweta: { src: asset("filmy/czolg-laweta.mp4"), title: "Otwarcie wystawy – czołg wraca na lawetę", poster: asset("filmy/czolg-laweta.webp") },
   bimba: { src: asset("filmy/bimba-tramwaj.mp4"), title: "„Bimbą w historię” – w tramwaju", poster: asset("filmy/bimba-tramwaj.webp"), vertical: false },
 };
 
@@ -425,6 +429,7 @@ export const recordings = [
   { title: "Radio Poznań – relacja z pikniku, cz. 4", src: asset("audio/piknik-raszei-4.mp3"), duration: "8:01" },
   { title: "Radio Poznań – „Kultura w obiegu”: Powstańczy Lazaret ’56", src: asset("audio/kultura-w-obiegu-lazaret56.mp3"), duration: "12:19" },
   { title: "Radio Emaus – rozmowa z Pawłem Cieliczką (20.10.2026)", src: asset("audio/radio-emaus-pawel-cieliczko-2026-10-20.mp3"), duration: "15:51" },
+  { title: "Twierdza Poznań – rozmowa", src: asset("audio/twierdza-poznan-rozmowa.mp3"), duration: "26:17" },
 ];
 
 // --- Stanowiska rekonstrukcyjne ---
@@ -492,7 +497,7 @@ export const media = [
       { title: "„Kule wpadały do sal operacyjnych”. Zobacz Czerwiec ’56 oczami ludzi ze Szpitala Raszei", date: "16.10.2026", url: "https://www.radiopoznan.fm/patronaty/kule-wpadaly-do-sal-operacyjnych-zobacz-czerwiec-56-oczami-ludzi-ze-szpitala-raszei" },
       { title: "Bimbą w historię. W poznańskich tramwajach pojawią się wędrowcy w czasie", date: "19.10.2026", url: "https://www.radiopoznan.fm/patronaty/bimba-w-historie-w-poznanskich-tramwajach-pojawia-sie-wedrowcy-w-czasie" },
       { title: "Tu ratowano rannych robotników. Powstańczy lazaret przed szpitalem Raszei", date: "24.10.2026", url: "https://radiopoznan.fm/informacje/pozostale/tu-ratowano-rannych-robotnikow-powstanczy-lazaret-przed-szpitalem-raszei" },
-      { title: "Rozmowa Łukasza Kaźmierczaka z Pawłem Cieliczką" },
+      { title: "„Kultura w obiegu”: Powstańczy Lazaret ’56 – rozmowa Łukasza Kaźmierczaka z Pawłem Cieliczką", note: "audio · 12:19", to: "/czerwiec56#rozmowy" },
     ],
   },
   {
@@ -529,6 +534,7 @@ export const media = [
   { outlet: "McRadio", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Senioralny Poznań", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Goniec Poznański", items: [{ title: "Materiał o wydarzeniu" }] },
+  { outlet: "Twierdza Poznań", items: [{ title: "Rozmowa o Powstańczym Lazarecie ’56", note: "audio · 26:17", to: "/czerwiec56#rozmowy" }] },
   { outlet: "Tramwaje", items: [{ title: "Akcja „Bimbą w historię” w poznańskich tramwajach" }] },
 ];
 
@@ -539,12 +545,12 @@ const MEDIA_ORDER = [
   "Radio Poznań",
   "miastopoznaj.pl",
   "Centrum Inicjatyw Senioralnych",
-  "Sukces po poznańsku",
   "wpoznaniu.pl",
   "Radio Afera",
   "Senioralny Poznań",
   "McRadio",
   "Radio Emaus",
+  "Twierdza Poznań",
   "Facebook",
 ];
 export const mediaGroups = MEDIA_ORDER.map((outlet) => media.find((group) => group.outlet === outlet)).filter(Boolean);

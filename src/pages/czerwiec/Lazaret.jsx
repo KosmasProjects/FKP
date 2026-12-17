@@ -150,8 +150,14 @@ export default function Lazaret() {
               </div>
             </div>
           </div>
-          <h3 className="lazaret-subtitle">Fotorelacja z wystawy</h3>
-          <Gallery photos={photos.wystawa} label="Fotorelacja z wystawy na ogrodzeniu Szpitala Raszei" />
+          <h3 className="lazaret-subtitle">Fotorelacja z otwarcia wystawy</h3>
+          <Gallery photos={photos.otwarcie} label="Fotorelacja z otwarcia wystawy" />
+          <div className="video-row video-row--wide">
+            <DriveVideo video={videos.czolgRusza} />
+            <DriveVideo video={videos.czolgLaweta} />
+          </div>
+          <h3 className="lazaret-subtitle">Plansze na ogrodzeniu Szpitala Raszei</h3>
+          <Gallery photos={[...photos.plansze, ...photos.wystawa]} label="Plansze wystawy na ogrodzeniu Szpitala Raszei" limit={12} />
         </div>
       </section>
 
@@ -337,7 +343,7 @@ export default function Lazaret() {
           ))}
         </div>
 
-        <h3 className="lazaret-subtitle">Rozmowy radiowe</h3>
+        <h3 id="rozmowy" className="lazaret-subtitle">Rozmowy</h3>
         <ul className="audio-list">
           {recordings
             .filter((rec) => !rec.src.includes("piknik-raszei"))
