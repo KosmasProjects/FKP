@@ -24,6 +24,7 @@ import {
   bimba,
   goniec,
   goniecBook,
+  logos,
   shownHeroes,
 } from "../../data/content/lazaret";
 import { pressByUrl } from "../../data/content/prasa";
@@ -275,8 +276,11 @@ export default function Lazaret() {
             .filter((rec) => rec.src.includes("piknik-raszei"))
             .map((rec) => (
               <li key={rec.src}>
-                <p>
-                  {rec.title} <span className="muted">({rec.duration})</span>
+                <p className="audio-list__head">
+                  {logos[rec.outlet] && <img className="audio-list__logo" src={logos[rec.outlet]} alt={rec.outlet} loading="lazy" />}
+                  <span>
+                    {rec.title} <span className="muted">({rec.duration})</span>
+                  </span>
                 </p>
                 <audio controls preload="none" src={rec.src} />
               </li>
@@ -344,7 +348,9 @@ export default function Lazaret() {
         <div className="media-grid">
           {mediaGroups.map((group) => (
             <div key={group.outlet} className="media-group">
-              <h3>{group.outlet}</h3>
+              <h3 className="media-group__title">
+                {logos[group.outlet] ? <img className="media-group__logo" src={logos[group.outlet]} alt={group.outlet} loading="lazy" /> : group.outlet}
+              </h3>
               {group.note && <p className="muted">{group.note}</p>}
               <ul className="link-list link-list--compact">
                 {group.items.map((item) => (
@@ -363,13 +369,16 @@ export default function Lazaret() {
           {recordings
             .filter((rec) => !rec.src.includes("piknik-raszei"))
             .map((rec) => (
-            <li key={rec.src}>
-              <p>
-                {rec.title} <span className="muted">({rec.duration})</span>
-              </p>
-              <audio controls preload="none" src={rec.src} />
-            </li>
-          ))}
+              <li key={rec.src}>
+                <p className="audio-list__head">
+                  {logos[rec.outlet] && <img className="audio-list__logo" src={logos[rec.outlet]} alt={rec.outlet} loading="lazy" />}
+                  <span>
+                    {rec.title} <span className="muted">({rec.duration})</span>
+                  </span>
+                </p>
+                <audio controls preload="none" src={rec.src} />
+              </li>
+            ))}
         </ul>
 
         <p className="lazaret-funding muted">{event.funding}</p>

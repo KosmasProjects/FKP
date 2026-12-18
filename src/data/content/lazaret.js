@@ -422,14 +422,21 @@ export const bimba = {
   more: "/bimbawhistorie",
 };
 
+// Logotypy rozgłośni (public/czerwiec56/loga/).
+export const logos = {
+  "Radio Poznań": asset("loga/radio-poznan.svg"),
+  "Radio Emaus": asset("loga/radio-emaus.svg"),
+  "Radio Afera": asset("loga/radio-afera.webp"),
+};
+
 export const recordings = [
-  { title: "Radio Poznań – relacja z pikniku, cz. 1", src: asset("audio/piknik-raszei-1.mp3"), duration: "5:17" },
-  { title: "Radio Poznań – relacja z pikniku, cz. 2", src: asset("audio/piknik-raszei-2.mp3"), duration: "6:20" },
-  { title: "Radio Poznań – relacja z pikniku, cz. 3", src: asset("audio/piknik-raszei-3.mp3"), duration: "7:14" },
-  { title: "Radio Poznań – relacja z pikniku, cz. 4", src: asset("audio/piknik-raszei-4.mp3"), duration: "8:01" },
-  { title: "Radio Poznań – „Kultura w obiegu”: Powstańczy Lazaret ’56", src: asset("audio/kultura-w-obiegu-lazaret56.mp3"), duration: "12:19" },
-  { title: "Radio Emaus – rozmowa z Pawłem Cieliczką (20.10.2026)", src: asset("audio/radio-emaus-pawel-cieliczko-2026-10-20.mp3"), duration: "15:51" },
-  { title: "Twierdza Poznań – rozmowa", src: asset("audio/twierdza-poznan-rozmowa.mp3"), duration: "26:17" },
+  { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 1", src: asset("audio/piknik-raszei-1.mp3"), duration: "5:17" },
+  { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 2", src: asset("audio/piknik-raszei-2.mp3"), duration: "6:20" },
+  { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 3", src: asset("audio/piknik-raszei-3.mp3"), duration: "7:14" },
+  { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 4", src: asset("audio/piknik-raszei-4.mp3"), duration: "8:01" },
+  { outlet: "Radio Poznań", title: "Radio Poznań – „Kultura w obiegu”: Powstańczy Lazaret ’56", src: asset("audio/kultura-w-obiegu-lazaret56.mp3"), duration: "12:19" },
+  { outlet: "Radio Emaus", title: "Radio Emaus – rozmowa z Pawłem Cieliczką (20.10.2026)", src: asset("audio/radio-emaus-pawel-cieliczko-2026-10-20.mp3"), duration: "15:51" },
+  { outlet: "Radio Afera", title: "Radio Afera – „Twierdza Poznań”: rozmowa o Powstańczym Lazarecie ’56", src: asset("audio/radio-afera-twierdza-poznan.mp3"), duration: "26:17" },
 ];
 
 // --- Stanowiska rekonstrukcyjne ---
@@ -531,11 +538,10 @@ export const media = [
       { title: "Rolka z wydarzenia", kind: "film", url: "https://www.facebook.com/reel/1604853511322525" },
     ],
   },
-  { outlet: "Radio Afera", items: [{ title: "Rozmowa z Pawłem Cieliczką" }] },
+  { outlet: "Radio Afera", items: [{ title: "„Twierdza Poznań” – rozmowa o Powstańczym Lazarecie ’56", note: "audio · 26:17", to: "/czerwiec56#rozmowy" }] },
   { outlet: "McRadio", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Senioralny Poznań", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Goniec Poznański", items: [{ title: "Wydanie okolicznościowe „Powstańczy Lazaret ’56” (24.10.2026)", note: "4 strony A3 · czytaj online i pobierz PDF", to: "/czerwiec56#goniec" }] },
-  { outlet: "Twierdza Poznań", items: [{ title: "Rozmowa o Powstańczym Lazarecie ’56", note: "audio · 26:17", to: "/czerwiec56#rozmowy" }] },
   { outlet: "Tramwaje", items: [{ title: "Akcja „Bimbą w historię” w poznańskich tramwajach" }] },
 ];
 
@@ -551,7 +557,6 @@ const MEDIA_ORDER = [
   "Senioralny Poznań",
   "McRadio",
   "Radio Emaus",
-  "Twierdza Poznań",
   "Facebook",
 ];
 export const mediaGroups = MEDIA_ORDER.map((outlet) => media.find((group) => group.outlet === outlet)).filter(Boolean);

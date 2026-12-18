@@ -2818,6 +2818,27 @@ a.link-list__link:hover {
   font-weight: 600;
 }
 
+.audio-list__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-list__logo {
+  flex-shrink: 0;
+  width: 88px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.media-group__logo {
+  display: block;
+  max-width: 150px;
+  height: 40px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .audio-list audio {
   width: 100%;
 }
