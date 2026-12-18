@@ -46,6 +46,7 @@ const seoFiles = (noindex) => ({
       "/czerwiec56/wystawa",
       "/czerwiec56/przedstawienie",
       "/czerwiec56/groby",
+      "/czerwiec56/spacerownik",
       "/czerwiec56/prasa",
       ...all(read("src/data/projects.js"), /slug: "([a-z0-9-]+)"/g).map((slug) => `/${slug}`),
       ...all(read("src/data/content/lazaret.js"), /"slug": "([a-z0-9-]+)"/g).map((slug) => `/czerwiec56/bohaterowie/${slug}`),

@@ -417,7 +417,7 @@ export const invitations = [videos.zaproszenie, videos.banasiak, videos.strzalko
 export const bimba = {
   title: "Bimbą w historię ’56",
   text: [
-    "Przed piknikiem zabraliśmy historię Szpitala Raszei do poznańskich tramwajów. Uczestnicy akcji w lekarskich fartuchach i strojach z epoki rozmawiali z pasażerami na przystankach i w wagonach, opowiadali o ludziach, którzy 28 czerwca 1956 roku ratowali rannych, i zapraszali na „Powstańczy Lazaret ’56”.",
+    "Od 19 do 23 października 2026 roku zabraliśmy historię Szpitala Raszei do poznańskich tramwajów. Wolontariusze w lekarskich fartuchach i strojach nawiązujących do lat pięćdziesiątych rozmawiali z pasażerami na przystankach i w wagonach, opowiadali o ludziach, którzy 28 czerwca 1956 roku ratowali rannych, i zapraszali na „Powstańczy Lazaret ’56”.",
   ],
   more: "/bimbawhistorie",
 };
@@ -443,8 +443,9 @@ export const stations = [
 
 // --- Spacery i pamięć ---
 export const walks = [
-  { title: "Trasa spaceru śladami Poznańskiego Czerwca ’56" },
-  { title: "Spacerownik poznański – Czerwiec ’56", to: "/czerwiec56/czerwcowe-ulice", note: "Czerwcowe ulice – Ulicznik poznański (czytaj online i pobierz PDF)" },
+  { title: "Spacerownik poznański – Śladami Poznańskiego Czerwca 1956", to: "/czerwiec56/spacerownik", note: "Paweł Cieliczko · czytaj online i pobierz PDF" },
+  { title: "Trasa spaceru – 31 przystanków od bramy W-3 do Poznańskich Krzyży", to: "/czerwiec56/spacerownik#trasa", note: "lista przystanków z adresami" },
+  { title: "Czerwcowe ulice – Ulicznik poznański", to: "/czerwiec56/czerwcowe-ulice", note: "patroni ulic i placów związanych z Czerwcem ’56" },
   { title: "Fotorelacja ze spaceru śladami Poznańskiego Czerwca ’56" },
 ];
 
@@ -533,7 +534,7 @@ export const media = [
   { outlet: "Radio Afera", items: [{ title: "Rozmowa z Pawłem Cieliczką" }] },
   { outlet: "McRadio", items: [{ title: "Materiał o wydarzeniu" }] },
   { outlet: "Senioralny Poznań", items: [{ title: "Materiał o wydarzeniu" }] },
-  { outlet: "Goniec Poznański", items: [{ title: "Materiał o wydarzeniu" }] },
+  { outlet: "Goniec Poznański", items: [{ title: "Wydanie okolicznościowe „Powstańczy Lazaret ’56” (24.10.2026)", note: "4 strony A3 · czytaj online i pobierz PDF", to: "/czerwiec56#goniec" }] },
   { outlet: "Twierdza Poznań", items: [{ title: "Rozmowa o Powstańczym Lazarecie ’56", note: "audio · 26:17", to: "/czerwiec56#rozmowy" }] },
   { outlet: "Tramwaje", items: [{ title: "Akcja „Bimbą w historię” w poznańskich tramwajach" }] },
 ];
@@ -555,3 +556,76 @@ const MEDIA_ORDER = [
 ];
 export const mediaGroups = MEDIA_ORDER.map((outlet) => media.find((group) => group.outlet === outlet)).filter(Boolean);
 export const goniec = media.find((group) => group.outlet === "Goniec Poznański");
+
+// --- Spacerownik poznański (Paweł Cieliczko) – 31 przystanków ---
+// Strony PDF wyrenderowane do public/czerwiec56/spacerownik/NNN.webp (NNN = numer strony od 001).
+export const spacerownik = {
+  title: "Spacerownik poznański",
+  subtitle: "Śladami Poznańskiego Czerwca 1956",
+  author: "Paweł Cieliczko",
+  pages: 172,
+  layout: "page",
+  width: 1001,
+  height: 1415,
+  label: "Strona",
+  spread: (n) => asset(`spacerownik/${String(n).padStart(3, "0")}.webp`),
+  thumb: (n) => asset(`spacerownik/${String(n).padStart(3, "0")}-min.webp`),
+  pdf: asset("spacerownik/spacerownik-poznanski-czerwiec-1956.pdf"),
+  pdfFileName: "Spacerownik-poznanski-Czerwiec-1956.pdf",
+  pdfSize: "17,5 MB",
+  intro: [
+    "Wędrówkę szlakiem Poznańskiego Czerwca 1956 roku zaczynamy przy bramie W-3 dawnej Fabryki Lokomotyw i Wagonów Cegielskiego na Wildzie – tam, skąd rankiem 28 czerwca ruszyli robotnicy – a kończymy na placu Mickiewicza, przy Poznańskich Krzyżach.",
+    "31 przystanków prowadzi przez miejsca, w których rozegrały się wydarzenia tamtego dnia, i przez tablice, pomniki i ulice, które dziś o nich przypominają. Wybierz przystanek, żeby od razu przejść do jego opisu.",
+  ],
+};
+
+// [numer, tytuł, miejsce, strona]
+export const spacerownikStops = [
+  [0, "Zanim nadszedł 28 czerwca…", "Z Wildy do śródmieścia · Poznań, 28 czerwca 1956 roku", 4],
+  [1, "Stąd ruszyła poznańska lokomotywa", "Ul. 28 Czerwca 1956 r. 223/229 · miniatura Poznańskich Krzyży przy bramie W-3", 16],
+  [2, "Stanisław Matyja – stolarz bohater", "Wydział W-3 · tablica Stanisława Matyi w hali fabrycznej", 21],
+  [3, "Fabryka Lokomotyw i Wagonów", "Brama W-3 · tablica na granitowym słupie przy wejściu do fabryki", 24],
+  [4, "Pamięci Cegielszczaków", "Ul. 28 Czerwca 1956 r. · obelisk przed dawną dyrekcją HCP", 27],
+  [5, "Gdy zabrzmiał drugi buczek u Cegielskiego", "Zakłady H. Cegielski · brama główna przy ul. 28 Czerwca 1956 r.", 29],
+  [6, "Ulica murali", "Ul. 28 Czerwca 1956 r. · od Cegielskiego po Górną i Dolną Wildę", 37],
+  [7, "Konrad Doberschuetz. Kołysanka dla Romka", "Ul. 28 Czerwca 1956 r. 115 · kamienica przy Rynku Wildeckim", 40],
+  [8, "Trzej studenci i pusta teczka", "Plac Marii Skłodowskiej-Curie 5 · rektorat Politechniki Poznańskiej", 45],
+  [9, "To idzie robotnicza Wilda", "Wilda · ul. Robocza 4, przed dawną bramą ZNTK", 47],
+  [10, "Polacy, Węgrzy i Międzynarodowe Targi Poznańskie", "Ul. Stanisława Matyi · pomnik pomocy Węgrom przy wejściu na dworzec Poznań Główny", 55],
+  [11, "Niech świat zobaczy naszą biedę", "Międzynarodowe Targi Poznańskie · pawilon nr 11", 58],
+  [12, "Szkoła, która zaprasza swoich patronów", "Ul. Śniadeckich 54/58 · Zespół Szkół Handlowych im. Bohaterów Poznańskiego Czerwca ’56", 63],
+  [13, "Pochód przechodzi manifestacyjnie przez główne ulice Śródmieścia", "Jeżyce · dawna zajezdnia tramwajowa przy ul. Gajowej", 65],
+  [14, "Czekając na Cyrankiewicza", "Plac Adama Mickiewicza · przed Zamkiem Cesarskim", 72],
+  [15, "Lud wkracza na salony", "Święty Marcin · dawny gmach Komitetu Wojewódzkiego PZPR", 79],
+  [16, "Zdobycie poznańskiej Bastylii", "Ul. Młyńska 1 · tablica na murze aresztu śledczego", 85],
+  [17, "Dzieci Czerwca 56", "Ul. Młyńska 3 · wnęka przy wejściu do kamienicy", 90],
+  [18, "Niech świat o nas usłyszy", "Ul. Berwińskiego · siedziba poznańskiej rozgłośni", 92],
+  [19, "Zagłuszarka na ZUS", "Jeżyce · gmach ZUS u zbiegu ulic Dąbrowskiego i Kochanowskiego", 98],
+  [20, "Trzy dzielne kobiety", "Skwer Trzech Tramwajarek · u zbiegu ulic Dąbrowskiego i Kochanowskiego", 100],
+  [21, "Pomnik Poległych w Powstaniu Poznańskim", "Ul. Kochanowskiego · naprzeciw dawnej siedziby Urzędu Bezpieczeństwa", 106],
+  [22, "I te strzały… były do ludzi", "Ul. Kochanowskiego 2a · tablica na ścianie dawnej siedziby UB", 110],
+  [23, "Poznańskie dzieci", "Ul. Dąbrowskiego 41 · tablica Romka Strzałkowskiego", 114],
+  [24, "Peter Mansfeld", "Jeżyce · narożnik ulic Petera Mansfelda i Romka Strzałkowskiego", 121],
+  [25, "Szpital im. Franciszka Raszei", "Ul. Adama Mickiewicza 2 · tablica przy wejściu do szpitala", 128],
+  [26, "Dwa powstańcze lazarety doktora Granatowicza", "Jeżyce · skwer doktora Józefa Granatowicza u zbiegu ulic Poznańskiej i Jeżyckiej", 135],
+  [27, "Janusz Kulas", "Ul. Janusza Kulasa · areszt przy ul. Młyńskiej", 138],
+  [28, "Niezłomni obrońcy", "U zbiegu ulic Solnej i Stanisława Hejmowskiego · pomnik adwokatów", 147],
+  [29, "Stanisław Hejmowski", "Al. Marcinkowskiego 32 · tablica przy sali rozpraw nr 100", 150],
+  [30, "Ratusz w podziemiach Zamku", "Święty Marcin 80/82 · wejście do Muzeum Powstania Poznańskiego – Czerwiec 1956", 159],
+  [31, "Pomnik Poznańskiego Czerwca 1956", "Plac Adama Mickiewicza · Poznańskie Krzyże", 161],
+];
+
+// --- „Goniec Poznański” – wydanie okolicznościowe na piknik (4 strony A3) ---
+export const goniecBook = {
+  title: "„Goniec Poznański” – wydanie okolicznościowe „Powstańczy Lazaret ’56”",
+  pages: 4,
+  layout: "page",
+  width: 1287,
+  height: 1819,
+  spread: (n) => asset(`goniec/${String(n).padStart(2, "0")}.webp`),
+  thumb: (n) => asset(`goniec/${String(n).padStart(2, "0")}-min.webp`),
+  pdf: asset("goniec/goniec-poznanski-lazaret-56-kolor.pdf"),
+  pdfFileName: "Goniec-Poznanski-Lazaret-56-kolor.pdf",
+  pdfBw: asset("goniec/goniec-poznanski-lazaret-56-czarno-bialy.pdf"),
+  pdfBwFileName: "Goniec-Poznanski-Lazaret-56-czarno-bialy.pdf",
+};

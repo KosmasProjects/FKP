@@ -15,6 +15,7 @@ const Bohater = lazy(() => import("./pages/czerwiec/Bohater"));
 const Wystawa = lazy(() => import("./pages/czerwiec/Wystawa"));
 const Przedstawienie = lazy(() => import("./pages/czerwiec/Przedstawienie"));
 const Groby = lazy(() => import("./pages/czerwiec/Groby"));
+const Spacerownik = lazy(() => import("./pages/czerwiec/Spacerownik"));
 const Prasa = lazy(() => import("./pages/czerwiec/Prasa"));
 const PressCopy = lazy(() => import("./pages/czerwiec/Prasa").then((m) => ({ default: m.PressCopy })));
 const Fundacja = lazy(() => import("./pages/Fundacja"));
@@ -32,6 +33,7 @@ const PAGES = {
   "/czerwiec56/wystawa": { title: "Wystawa „Kule wpadały do sali operacyjnej” – Czerwiec ’56", Component: Wystawa },
   "/czerwiec56/przedstawienie": { title: "Przedstawienie „Bóg i dyrektor nad nami czuwał” – Czerwiec ’56", Component: Przedstawienie },
   "/czerwiec56/groby": { title: "Groby bohaterów Poznańskiego Czerwca ’56", Component: Groby },
+  "/czerwiec56/spacerownik": { title: "Spacerownik poznański – Czerwiec ’56", Component: Spacerownik },
   "/czerwiec56/prasa": { title: "Dokumentacja publikacji – Czerwiec ’56", Component: Prasa },
   "/fundacja": { title: "Fundacja", Component: Fundacja },
   "/blog": { title: "Blog", Component: Blog },

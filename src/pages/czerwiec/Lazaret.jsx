@@ -1,9 +1,11 @@
-import { FaArrowRight, FaCalendarDays, FaClock, FaFilm, FaLocationDot, FaUpRightFromSquare } from "react-icons/fa6";
+import { useState } from "react";
+import { FaArrowRight, FaCalendarDays, FaClock, FaDownload, FaFilm, FaLocationDot, FaUpRightFromSquare } from "react-icons/fa6";
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import HeroCard from "../../components/czerwiec/HeroCard";
 import Gallery from "../../components/czerwiec/Gallery";
 import DriveVideo from "../../components/czerwiec/DriveVideo";
+import BookViewer from "../../components/BookViewer";
 import {
   asset,
   event,
@@ -21,6 +23,7 @@ import {
   invitations,
   bimba,
   goniec,
+  goniecBook,
   shownHeroes,
 } from "../../data/content/lazaret";
 import { pressByUrl } from "../../data/content/prasa";
@@ -38,6 +41,11 @@ function ItemExtras({ item }) {
       {copy && <Link to={`/czerwiec56/prasa/${copy.id}`}>kopia (PDF)</Link>}
     </p>
   );
+}
+
+function GoniecViewer() {
+  const [page, setPage] = useState(1);
+  return <BookViewer book={goniecBook} page={page} onPageChange={setPage} />;
 }
 
 function ItemLink({ item }) {
@@ -176,7 +184,8 @@ export default function Lazaret() {
         <div className="container">
           <h2 className="section__title">Pamięć o ofiarach</h2>
           <p className="section__intro">
-            Odwiedziliśmy groby ofiar i uczestników Poznańskiego Czerwca – posprzątaliśmy je, zapaliliśmy znicze i spisaliśmy, gdzie spoczywają.
+            W ramach akcji „Zapal znicz dla Czerwca ’56” odwiedziliśmy groby ofiar i uczestników Poznańskiego Czerwca – posprzątaliśmy je,
+            zapaliliśmy znicze i spisaliśmy, gdzie spoczywają.
           </p>
           <p className="center">
             <Link to="/czerwiec56/groby" className="button button--june">
@@ -219,15 +228,21 @@ export default function Lazaret() {
             <DriveVideo video={videos.bimba} />
           </div>
           {goniec && (
-            <div className="goniec">
-              <h3 className="lazaret-subtitle">{goniec.outlet}</h3>
-              <ul className="link-list link-list--narrow">
-                {goniec.items.map((item) => (
-                  <li key={item.title}>
-                    <ItemLink item={item} />
-                  </li>
-                ))}
-              </ul>
+            <div id="goniec" className="goniec">
+              <h3 className="lazaret-subtitle">„Goniec Poznański” – wydanie okolicznościowe</h3>
+              <p className="muted">
+                Gazeta przygotowana na piknik 24 października 2026 roku: bohaterowie szpitalnego dyżuru, kalendarium od Czerwca do Października,
+                piknik, wystawa i partnerzy projektu. Cztery strony A3 – do czytania online i do wydruku.
+              </p>
+              <GoniecViewer />
+              <p className="button-row">
+                <a href={goniecBook.pdf} download={goniecBook.pdfFileName} className="button button--june">
+                  <FaDownload aria-hidden="true" /> PDF w kolorze
+                </a>
+                <a href={goniecBook.pdfBw} download={goniecBook.pdfBwFileName} className="button">
+                  <FaDownload aria-hidden="true" /> PDF czarno-biały
+                </a>
+              </p>
             </div>
           )}
         </div>

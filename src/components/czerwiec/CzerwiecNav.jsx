@@ -7,7 +7,7 @@ const ITEMS = [
   { label: "Wystawa", to: "/czerwiec56/wystawa" },
   { label: "Przedstawienie", to: "/czerwiec56/przedstawienie" },
   { label: "Rekonstrukcje", to: "/czerwiec56#rekonstrukcje" },
-  { label: "Spacery", to: "/czerwiec56#spacery" },
+  { label: "Spacerownik", to: "/czerwiec56/spacerownik" },
   { label: "Pamięć", to: "/czerwiec56/groby" },
   { label: "Media o nas", to: "/czerwiec56#media" },
   { label: "Czerwcowe ulice", to: "/czerwiec56/czerwcowe-ulice" },
