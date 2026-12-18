@@ -4,6 +4,8 @@ import PersonCard from "../components/PersonCard";
 import { about, team, site } from "../data/site";
 import foundation from "../data/content/fundacja";
 
+const SHOW_TEAM = false;
+
 export default function Fundacja() {
   return (
     <>
@@ -28,7 +30,8 @@ export default function Fundacja() {
         <img className="split__image" src={about.image} alt="" loading="lazy" decoding="async" />
       </section>
 
-      {team.length > 0 && (
+      {/* „Nasz zespół” – na razie ukryte. Żeby przywrócić sekcję, zmień SHOW_TEAM na true. */}
+      {SHOW_TEAM && team.length > 0 && (
         <section className="container section">
           <h2 className="section__title">Nasz zespół</h2>
           <div className="card-grid">
