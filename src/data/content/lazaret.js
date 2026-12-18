@@ -422,12 +422,26 @@ export const bimba = {
   more: "/bimbawhistorie",
 };
 
-// Logotypy rozgłośni (public/czerwiec56/loga/).
+// Logotypy redakcji i rozgłośni (public/czerwiec56/loga/) – przy nagraniach i w „Mediach o nas”.
 export const logos = {
-  "Radio Poznań": asset("loga/radio-poznan.svg"),
-  "Radio Emaus": asset("loga/radio-emaus.svg"),
+  "Głos Wielkopolski": asset("loga/glos-wielkopolski.webp"),
+  "Radio Poznań": asset("loga/radio-poznan.webp"),
+  "miastopoznaj.pl": asset("loga/miastopoznaj.webp"),
+  "wpoznaniu.pl": asset("loga/wpoznaniu.webp"),
   "Radio Afera": asset("loga/radio-afera.webp"),
+  "Senioralny Poznań": asset("loga/senioralny-poznan.webp"),
+  "McRadio": asset("loga/mcradio.webp"),
+  "Radio Emaus": asset("loga/radio-emaus.webp"),
 };
+
+// Plakaty wydarzenia; na odwrocie każdego – organizatorzy i partnerzy.
+export const posterBack = { src: asset("plakaty/partnerzy.webp"), alt: "Organizatorzy i partnerzy pikniku „Powstańczy Lazaret ’56”" };
+export const posters = [
+  { src: asset("plakaty/czekamy-na-ciebie.webp"), thumb: asset("plakaty/czekamy-na-ciebie-min.webp"), alt: "Plakat: Czekamy na ciebie! Wstęp bezpłatny – Powstańczy Lazaret ’56, piknik historyczny, 24 października 2026" },
+  { src: asset("plakaty/historia-w-dzialaniu.webp"), thumb: asset("plakaty/historia-w-dzialaniu-min.webp"), alt: "Plakat: Historia w działaniu! – stanowiska Fundacji Wojskowości Polskiej i Stowarzyszenia Parva Patria" },
+  { src: asset("plakaty/glodny.webp"), thumb: asset("plakaty/glodny-min.webp"), alt: "Plakat: Głodny? Posmakuj historii! – pierogi, grochówka i pyry z gzikiem" },
+  { src: asset("plakaty/teatr.webp"), thumb: asset("plakaty/teatr-min.webp"), alt: "Plakat: Bóg i dyrektor nad nami czuwał – wydarzenie teatralne o 13:00 i 16:00" },
+];
 
 export const recordings = [
   { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 1", src: asset("audio/piknik-raszei-1.mp3"), duration: "5:17" },
@@ -585,6 +599,18 @@ export const spacerownik = {
 };
 
 // [numer, tytuł, miejsce, strona]
+// Podcast Radia Poznań „Spacerownik Poznański” – prowadzi dr Paweł Cieliczko, towarzyszy mu Łukasz Kaźmierczak.
+export const spacerownikPodcast = {
+  title: "Spacerownik Poznański – podcast Radia Poznań",
+  spotify: "https://open.spotify.com/show/1mIbyAFWNWl2mP6KqomSyJ",
+  embed: "https://open.spotify.com/embed/show/1mIbyAFWNWl2mP6KqomSyJ",
+  text: "Podcast prowadzi na spacer po dawnym Poznaniu. Przewodnikiem jest dr Paweł Cieliczko z Fundacji Kochania Poznania, a towarzyszy mu Łukasz Kaźmierczak z Radia Poznań.",
+};
+
+// 19 przystanków spaceru do czytania na stronie: public/czerwiec56/spacerownik/przystanki/NN.json (+ index.json).
+export const stopAsset = (file) => asset(`spacerownik/przystanki/${file}`);
+export const stopPath = (number) => `/czerwiec56/spacerownik/przystanek-${String(number).padStart(2, "0")}`;
+
 export const spacerownikStops = [
   [0, "Zanim nadszedł 28 czerwca…", "Z Wildy do śródmieścia · Poznań, 28 czerwca 1956 roku", 4],
   [1, "Stąd ruszyła poznańska lokomotywa", "Ul. 28 Czerwca 1956 r. 223/229 · miniatura Poznańskich Krzyży przy bramie W-3", 16],

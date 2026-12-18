@@ -6,6 +6,7 @@ import HeroCard from "../../components/czerwiec/HeroCard";
 import Gallery from "../../components/czerwiec/Gallery";
 import DriveVideo from "../../components/czerwiec/DriveVideo";
 import BookViewer from "../../components/BookViewer";
+import PosterFlip from "../../components/czerwiec/PosterFlip";
 import {
   asset,
   event,
@@ -25,6 +26,8 @@ import {
   goniec,
   goniecBook,
   logos,
+  posters,
+  posterBack,
   shownHeroes,
 } from "../../data/content/lazaret";
 import { pressByUrl } from "../../data/content/prasa";
@@ -112,9 +115,11 @@ export default function Lazaret() {
               </Link>
             </div>
           </div>
-          <a className="lazaret-hero__poster" href={event.poster} target="_blank" rel="noopener" title="Plakat – otwórz w pełnym rozmiarze">
-            <img src={event.poster} alt={`Plakat: ${event.title} – ${event.subtitle}, ${event.date}`} width="948" height="1348" />
-          </a>
+          <PosterFlip
+            className="lazaret-hero__poster"
+            front={{ src: event.poster, alt: `Plakat: ${event.title} – ${event.subtitle}, ${event.date}` }}
+            back={posterBack}
+          />
         </div>
       </section>
 
@@ -202,7 +207,12 @@ export default function Lazaret() {
 
       <section id="zaproszenia" className="container section">
         <h2 className="section__title">Zaproszenia na piknik</h2>
-        <p className="section__intro">Krótkie filmy, którymi zapraszaliśmy na „Powstańczy Lazaret ’56” – nagrane w Szpitalu Raszei i na jego dziedzińcu.</p>
+        <p className="section__intro">Plakaty i krótkie filmy, którymi zapraszaliśmy na „Powstańczy Lazaret ’56”. Na odwrocie każdego plakatu – organizatorzy i partnerzy.</p>
+        <div className="poster-grid">
+          {posters.map((poster) => (
+            <PosterFlip key={poster.src} front={poster} back={posterBack} />
+          ))}
+        </div>
         <div className="video-row video-row--tight">
           {invitations.map((video) => (
             <DriveVideo key={video.title} video={video} />

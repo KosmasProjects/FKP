@@ -1,9 +1,69 @@
-import { useState } from "react";
-import { FaBookOpen, FaDownload, FaLocationDot } from "react-icons/fa6";
+import { useEffect, useState } from "react";
+import { FaBookOpen, FaDownload, FaHeadphones, FaLocationDot, FaSpotify } from "react-icons/fa6";
+import { Link } from "../../router";
 import PageTitle from "../../components/PageTitle";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import BookViewer from "../../components/BookViewer";
-import { spacerownik, spacerownikStops } from "../../data/content/lazaret";
+import { spacerownik, spacerownikStops, spacerownikPodcast, stopAsset, stopPath } from "../../data/content/lazaret";
+
+// Odtwarzacz Spotify ładuje się dopiero po kliknięciu – wcześniej strona nie łączy się ze Spotify.
+function SpotifyPlayer() {
+  const [on, setOn] = useState(false);
+  if (!on) {
+    return (
+      <div className="podcast-box__actions">
+        <button type="button" className="button button--june" onClick={() => setOn(true)}>
+          <FaHeadphones aria-hidden="true" /> Słuchaj tutaj
+        </button>
+        <a href={spacerownikPodcast.spotify} target="_blank" rel="noopener noreferrer" className="button">
+          <FaSpotify aria-hidden="true" /> Otwórz w Spotify
+        </a>
+      </div>
+    );
+  }
+  return (
+    <iframe
+      className="podcast-box__player"
+      title={spacerownikPodcast.title}
+      src={spacerownikPodcast.embed}
+      height="352"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    />
+  );
+}
+
+function StopCards() {
+  const [stops, setStops] = useState(null);
+  useEffect(() => {
+    fetch(stopAsset("index.json"))
+      .then((response) => response.json())
+      .then(setStops)
+      .catch(() => setStops([]));
+  }, []);
+  if (!stops) return <p className="muted center">Wczytywanie…</p>;
+  return (
+    <ol className="walk-grid">
+      {stops.map((stop) => (
+        <li key={stop.number}>
+          <Link to={stopPath(stop.number)} className="walk-card">
+            <span className="walk-card__image">
+              {stop.image && <img src={stopAsset(`${String(stop.number).padStart(2, "0")}-min.webp`)} alt="" loading="lazy" decoding="async" />}
+              <span className="walk-card__number">{stop.number}</span>
+            </span>
+            <span className="walk-card__body">
+              <span className="walk-card__title">{stop.title}</span>
+              <span className="walk-card__place">
+                <FaLocationDot aria-hidden="true" /> {stop.address}
+              </span>
+              <span className="walk-card__meta">{Math.max(1, Math.round(stop.words / 200))} min czytania</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 const VIEWER_ID = "czytaj";
 
@@ -50,8 +110,25 @@ export default function Spacerownik() {
         </aside>
       </section>
 
+      <section id="podcast" className="container section">
+        <div className="podcast-box">
+          <div>
+            <p className="feature-card__kicker">Posłuchaj</p>
+            <h2 className="podcast-box__title">{spacerownikPodcast.title}</h2>
+            <p>{spacerownikPodcast.text}</p>
+          </div>
+          <SpotifyPlayer />
+        </div>
+      </section>
+
+      <section id="przystanki" className="container section">
+        <h2 className="section__title">Spacer w 19 przystankach – do czytania</h2>
+        <p className="section__intro">Opowieści dr. Pawła Cieliczki o kolejnych miejscach na szlaku Poznańskiego Czerwca – od Rynku Wildeckiego do Poznańskich Krzyży.</p>
+        <StopCards />
+      </section>
+
       <section id="trasa" className="container section">
-        <h2 className="section__title">Trasa spaceru – 31 przystanków</h2>
+        <h2 className="section__title">Przewodnik w PDF – trasa 31 przystanków</h2>
         <p className="section__intro">Od bramy W-3 dawnej Fabryki Lokomotyw i Wagonów na Wildzie do Poznańskich Krzyży na placu Mickiewicza.</p>
         <ol className="stop-list">
           {spacerownikStops.map(([number, title, place, startPage]) => (

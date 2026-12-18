@@ -16,6 +16,7 @@ const Wystawa = lazy(() => import("./pages/czerwiec/Wystawa"));
 const Przedstawienie = lazy(() => import("./pages/czerwiec/Przedstawienie"));
 const Groby = lazy(() => import("./pages/czerwiec/Groby"));
 const Spacerownik = lazy(() => import("./pages/czerwiec/Spacerownik"));
+const SpacerownikStop = lazy(() => import("./pages/czerwiec/SpacerownikStop"));
 const Prasa = lazy(() => import("./pages/czerwiec/Prasa"));
 const PressCopy = lazy(() => import("./pages/czerwiec/Prasa").then((m) => ({ default: m.PressCopy })));
 const Fundacja = lazy(() => import("./pages/Fundacja"));
@@ -64,6 +65,12 @@ function resolve(path) {
   if (heroMatch && heroBySlug[heroMatch[1]]) {
     const hero = heroBySlug[heroMatch[1]];
     return { title: `${hero.name} – Bohaterowie Czerwca ’56`, Component: Bohater, props: { hero } };
+  }
+
+  // /czerwiec56/spacerownik/przystanek-NN (1–19)
+  const stopMatch = path.match(/^\/czerwiec56\/spacerownik\/przystanek-(\d{2})$/);
+  if (stopMatch && Number(stopMatch[1]) >= 1 && Number(stopMatch[1]) <= 19) {
+    return { title: "Spacerownik poznański – Czerwiec ’56", Component: SpacerownikStop, props: { number: Number(stopMatch[1]) } };
   }
 
   const pressMatch = path.match(/^\/czerwiec56\/prasa\/([a-z0-9-]+)$/);
