@@ -2,6 +2,9 @@
 
 Options -MultiViews -Indexes
 DirectoryIndex index.html
+# Adresy podstron pokrywają się z katalogami plików (np. /czerwiec56, /archiwum) – bez tego Apache
+# dopisywał ukośnik i pokazywał 403 zamiast strony.
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -15,10 +18,10 @@ DirectoryIndex index.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Podstrony (/fundacja, /ws44, …) obsługuje aplikacja – serwujemy index.html,
-  # chyba że istnieje prawdziwy plik lub katalog.
+  # Podstrony (/fundacja, /czerwiec56, …) obsługuje aplikacja – serwujemy index.html,
+  # chyba że chodzi o prawdziwy plik. Katalogi też trafiają do aplikacji,
+  # bo /czerwiec56 to jednocześnie podstrona i katalog ze zdjęciami.
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
 </IfModule>
 
