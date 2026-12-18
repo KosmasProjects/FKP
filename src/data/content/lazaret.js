@@ -453,9 +453,12 @@ export const logos = {
 // Plakaty wydarzenia; na odwrocie każdego – organizatorzy i partnerzy.
 export const posterBack = { src: asset("plakaty/partnerzy.webp"), alt: "Organizatorzy i partnerzy pikniku „Powstańczy Lazaret ’56”" };
 export const posters = [
+  { src: asset("plakaty/piknik-historyczny.webp"), thumb: asset("plakaty/piknik-historyczny-min.webp"), alt: "Plakat: Powstańczy Lazaret ’56 – piknik historyczny, 24 października 2026, start 10:00, Szpital Miejski im. Franciszka Raszei w Poznaniu" },
   { src: asset("plakaty/czekamy-na-ciebie.webp"), thumb: asset("plakaty/czekamy-na-ciebie-min.webp"), alt: "Plakat: Czekamy na ciebie! Wstęp bezpłatny – Powstańczy Lazaret ’56, piknik historyczny, 24 października 2026" },
   { src: asset("plakaty/historia-w-dzialaniu.webp"), thumb: asset("plakaty/historia-w-dzialaniu-min.webp"), alt: "Plakat: Historia w działaniu! – stanowiska Fundacji Wojskowości Polskiej i Stowarzyszenia Parva Patria" },
   { src: asset("plakaty/glodny.webp"), thumb: asset("plakaty/glodny-min.webp"), alt: "Plakat: Głodny? Posmakuj historii! – pierogi, grochówka i pyry z gzikiem" },
+  { src: asset("plakaty/pyry-z-gzikiem.webp"), thumb: asset("plakaty/pyry-z-gzikiem-min.webp"), alt: "Plakat: Pyry z gzikiem? Wpadnij i posmakuj! – Powstańczy Lazaret ’56, 24 października 2026" },
+  { src: asset("plakaty/bula-i-grochowa.webp"), thumb: asset("plakaty/bula-i-grochowa-min.webp"), alt: "Plakat: Buła i grochowa – duet idealny! Bułki serwuje Piekarnia Natura" },
   { src: asset("plakaty/teatr.webp"), thumb: asset("plakaty/teatr-min.webp"), alt: "Plakat: Bóg i dyrektor nad nami czuwał – wydarzenie teatralne o 13:00 i 16:00" },
 ];
 
