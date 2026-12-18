@@ -114,7 +114,7 @@ export const heroes = [
     "role": "siostra Awana",
     "group": "Służba medyczna",
     "brochure": {
-      "title": "Dzień wolny siostry awany",
+      "title": "Dzień wolny siostry Awany",
       "lead": "28 czerwca 1956 roku Aleksandra Banasiak miała wolne. Chciała obejrzeć sklepy, trochę pochodzić po Poznaniu i odebrać ojca z dworca. Gdy później usłyszała wołania rannych, włożyła fartuch. Jej najważniejszy dyżur zaczął się w dniu, w którym nie planowała pracować."
     },
     "interview": {
@@ -461,6 +461,23 @@ export const posters = [
   { src: asset("plakaty/bula-i-grochowa.webp"), thumb: asset("plakaty/bula-i-grochowa-min.webp"), alt: "Plakat: Buła i grochowa – duet idealny! Bułki serwuje Piekarnia Natura" },
   { src: asset("plakaty/teatr.webp"), thumb: asset("plakaty/teatr-min.webp"), alt: "Plakat: Bóg i dyrektor nad nami czuwał – wydarzenie teatralne o 13:00 i 16:00" },
 ];
+
+// --- Rozmowy nieautoryzowane ’56 – nagrania na YouTube (kolejność jak na playliście) ---
+export const interviewPlaylist = "https://www.youtube.com/playlist?list=PLSXxMTOqOSYU";
+export const interviewVideos = [
+  { id: "le_tcj7Qz4o", interview: "kozlowska", person: "Aleksandra Kozłowska", title: "Do dziś pamiętam jego twarz", duration: "9:13" },
+  { id: "kNRzVGsO_IQ", interview: "kapelski", person: "Bogumił Kapelski", title: "Czterdzieści lat byłem kadrowym u Raszei", duration: "10:53" },
+  { id: "iNp7A8rlB24", interview: "imielinski", person: "Zdzisław Imieliński", title: "Nie miałem karetki. Miałem klucze", duration: "9:08" },
+  { id: "LsqCGTNN_5c", interview: "szarytki", person: "Szarytki", title: "Od izby przyjęć do sali operacyjnej", duration: "9:53" },
+  { id: "eOh8nACJvWA", interview: "granatowicz", person: "Józef Granatowicz", title: "Szpital jest moim posterunkiem", duration: "17:46" },
+  { id: "YzK_zbbfsfA", interview: "pawlowska", person: "Zofia Pawłowska", title: "Wczoraj byłam pacjentką. Noc spędziłam przy rannych", duration: "11:05" },
+].map((video) => ({
+  ...video,
+  url: `https://www.youtube.com/watch?v=${video.id}&list=PLSXxMTOqOSYU`,
+  thumb: `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`,
+  thumbLarge: `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+}));
+export const heroVideo = (hero) => hero.interview && interviewVideos.find((video) => video.interview === hero.interview.slug);
 
 export const recordings = [
   { outlet: "Radio Poznań", title: "Radio Poznań – relacja z pikniku, cz. 1", src: asset("audio/piknik-raszei-1.mp3"), duration: "5:17" },

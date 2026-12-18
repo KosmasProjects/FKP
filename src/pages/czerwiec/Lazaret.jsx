@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaArrowRight, FaCalendarDays, FaClock, FaDownload, FaFilm, FaLocationDot, FaUpRightFromSquare } from "react-icons/fa6";
+import { FaArrowRight, FaCalendarDays, FaClock, FaDownload, FaFilm, FaLocationDot, FaUpRightFromSquare, FaYoutube } from "react-icons/fa6";
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import HeroCard from "../../components/czerwiec/HeroCard";
@@ -7,6 +7,7 @@ import Gallery from "../../components/czerwiec/Gallery";
 import DriveVideo from "../../components/czerwiec/DriveVideo";
 import BookViewer from "../../components/BookViewer";
 import PosterFlip from "../../components/czerwiec/PosterFlip";
+import { YouTubeCard } from "../../components/czerwiec/YouTubeVideo";
 import {
   asset,
   event,
@@ -18,6 +19,8 @@ import {
   photos,
   videos,
   recordings,
+  interviewVideos,
+  interviewPlaylist,
   stations,
   walks,
   mediaGroups,
@@ -339,8 +342,19 @@ export default function Lazaret() {
           <div id="wywiady" className="interviews">
             <h3 className="lazaret-subtitle">Wywiady nieautoryzowane</h3>
             <p className="muted">
-              Rozmowy reporterskie z aktorami, którzy wcielili się w bohaterów projektu. Nagrania pojawią się tu wkrótce – poniżej scenariusze rozmów.
+              Rozmowy reporterskie z aktorami, którzy wcielili się w bohaterów projektu. Obejrzyj nagrania na YouTube, a poniżej przeczytaj scenariusze rozmów.
             </p>
+            <div className="yt-grid">
+              {interviewVideos.map((video) => (
+                <YouTubeCard key={video.id} video={video} />
+              ))}
+            </div>
+            <p className="center">
+              <a href={interviewPlaylist} className="button" target="_blank" rel="noopener">
+                <FaYoutube aria-hidden="true" /> Cała playlista „Rozmowy nieautoryzowane ’56” na YouTube
+              </a>
+            </p>
+            <h4 className="interviews__subtitle">Scenariusze rozmów</h4>
             <ul className="link-list link-list--compact">
               {shownHeroes
                 .concat(heroes.filter((hero) => !hero.group))

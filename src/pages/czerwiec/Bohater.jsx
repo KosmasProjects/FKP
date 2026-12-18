@@ -3,7 +3,8 @@ import { FaArrowLeft, FaArrowRight, FaBookOpen, FaFilm, FaMicrophoneLines, FaNew
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import BookViewer from "../../components/BookViewer";
-import { shownHeroes as heroes, heroCover, heroArticle, brochureBook, interviewBook } from "../../data/content/lazaret";
+import { shownHeroes as heroes, heroCover, heroArticle, brochureBook, interviewBook, heroVideo } from "../../data/content/lazaret";
+import { YouTubeEmbed } from "../../components/czerwiec/YouTubeVideo";
 
 function Viewer({ book }) {
   const [page, setPage] = useState(1);
@@ -49,10 +50,11 @@ export default function Bohater({ hero }) {
   const prev = heroes[(index - 1 + heroes.length) % heroes.length];
   const next = heroes[(index + 1) % heroes.length];
 
+  const video = heroVideo(hero);
   const tabs = [
     hero.brochure && { id: "broszura", label: "Broszura", icon: FaBookOpen },
     hero.interview && { id: "rozmowa", label: "Rozmowa (scenariusz)", icon: FaMicrophoneLines },
-    { id: "film", label: "Film", icon: FaFilm, soon: true },
+    { id: "film", label: "Film", icon: FaFilm, soon: !video },
     { id: "artykul", label: "Artykuł", icon: FaNewspaper, soon: !hero.article },
   ].filter(Boolean);
   const initialTab = typeof window !== "undefined" && window.location.hash === "#artykul" && hero.article ? "artykul" : tabs[0].id;
@@ -118,7 +120,16 @@ export default function Bohater({ hero }) {
             </>
           )}
           {tab === "artykul" && hero.article && <Article hero={hero} />}
-          {(tab === "film" || (tab === "artykul" && !hero.article)) && (
+          {tab === "film" && video && (
+            <div className="hero-film">
+              <YouTubeEmbed video={video} />
+              <p className="muted hero-detail__note">
+                „{video.title}” – rozmowa nieautoryzowana ’56 ({video.duration}).{" "}
+                <a href={video.url} target="_blank" rel="noopener">Obejrzyj na YouTube</a>
+              </p>
+            </div>
+          )}
+          {((tab === "film" && !video) || (tab === "artykul" && !hero.article)) && (
             <p className="hero-detail__soon">
               {tab === "film" ? "Film z rozmową" : "Artykuł o bohaterze"} pojawi się tu wkrótce.
             </p>
