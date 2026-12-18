@@ -462,6 +462,37 @@ export const posters = [
   { src: asset("plakaty/teatr.webp"), thumb: asset("plakaty/teatr-min.webp"), alt: "Plakat: Bóg i dyrektor nad nami czuwał – wydarzenie teatralne o 13:00 i 16:00" },
 ];
 
+// --- Fotorelacja z pikniku (zdjęcia czarno-białe): public/czerwiec56/fotorelacja/NNN.webp (+ -min), lista w index.json ---
+export const fotorelacjaAsset = (file) => asset(`fotorelacja/${file}`);
+export const fotorelacjaPhoto = ([name, width, height]) => ({
+  src: fotorelacjaAsset(`${name}.webp`),
+  thumb: fotorelacjaAsset(`${name}-min.webp`),
+  width,
+  height,
+});
+// 18 zdjęć (3 rzędy po 6) na stronie Lazaretu ’56; całość na /czerwiec56/fotorelacja.
+export const fotorelacjaHighlights = [
+  ["076", 1600, 1068],
+  ["144", 1600, 1068],
+  ["149", 1600, 1068],
+  ["162", 1600, 1068],
+  ["171", 1600, 1068],
+  ["185", 1600, 1068],
+  ["200", 1600, 1068],
+  ["254", 1600, 1068],
+  ["256", 1600, 1068],
+  ["270", 1600, 1068],
+  ["271", 1600, 1068],
+  ["307", 1600, 1068],
+  ["366", 1600, 1068],
+  ["378", 1600, 1068],
+  ["403", 1600, 1068],
+  ["436", 1600, 1068],
+  ["464", 1600, 1068],
+  ["474", 1600, 1068],
+].map(fotorelacjaPhoto);
+export const FOTORELACJA_COUNT = 495;
+
 // --- Rozmowy nieautoryzowane ’56 – nagrania na YouTube (kolejność jak na playliście) ---
 export const interviewPlaylist = "https://www.youtube.com/playlist?list=PLSXxMTOqOSYU";
 export const interviewVideos = [

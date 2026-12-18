@@ -47,6 +47,7 @@ const seoFiles = (noindex) => ({
       "/czerwiec56/przedstawienie",
       "/czerwiec56/groby",
       "/czerwiec56/spacerownik",
+      "/czerwiec56/fotorelacja",
       "/czerwiec56/spacerownik/prolog",
       ...Array.from({ length: 31 }, (_, i) => `/czerwiec56/spacerownik/przystanek-${String(i + 1).padStart(2, "0")}`),
       "/czerwiec56/prasa",

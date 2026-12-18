@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight, FaXmark } from "react-icons/fa6";
 
 // Siatka miniatur + powiększenie zdjęcia (strzałki, klawiatura, przesuwanie palcem).
-export default function Gallery({ photos, label, limit }) {
+// grid – równa siatka (kadry 3:2) zamiast kolumn; step – „Pokaż więcej” dokłada po tyle zdjęć
+// (duże albumy ładują się partiami, a miniatury i tak dopiero przy przewijaniu).
+export default function Gallery({ photos, label, limit, grid = false, step: batch }) {
   const [open, setOpen] = useState(null);
   const [showAll, setShowAll] = useState(false);
-  const visible = limit && !showAll ? photos.slice(0, limit) : photos;
+  const [shown, setShown] = useState(limit || photos.length);
+  const visible = batch ? photos.slice(0, shown) : limit && !showAll ? photos.slice(0, limit) : photos;
 
   useEffect(() => {
     if (open === null) return undefined;
@@ -27,7 +30,7 @@ export default function Gallery({ photos, label, limit }) {
 
   return (
     <>
-      <ul className="gallery" aria-label={label}>
+      <ul className={`gallery${grid ? " gallery--grid" : ""}`} aria-label={label}>
         {visible.map((photo, i) => (
           <li key={photo.src}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`Powiększ zdjęcie ${i + 1} z ${photos.length}`}>
@@ -36,7 +39,14 @@ export default function Gallery({ photos, label, limit }) {
           </li>
         ))}
       </ul>
-      {limit && photos.length > limit && (
+      {batch && shown < photos.length && (
+        <p className="center">
+          <button type="button" className="button" onClick={() => setShown((n) => n + batch)}>
+            Pokaż więcej zdjęć ({visible.length} z {photos.length})
+          </button>
+        </p>
+      )}
+      {!batch && limit && photos.length > limit && (
         <p className="center">
           <button type="button" className="button" onClick={() => setShowAll((v) => !v)}>
             {showAll ? "Pokaż mniej" : `Pokaż wszystkie zdjęcia (${photos.length})`}

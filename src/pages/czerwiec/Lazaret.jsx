@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaArrowRight, FaCalendarDays, FaClock, FaDownload, FaFilm, FaLocationDot, FaUpRightFromSquare, FaYoutube } from "react-icons/fa6";
+import { FaArrowRight, FaCalendarDays, FaClock, FaDownload, FaFilm, FaLocationDot, FaUpRightFromSquare, FaYoutube, FaCamera } from "react-icons/fa6";
 import { Link } from "../../router";
 import CzerwiecNav from "../../components/czerwiec/CzerwiecNav";
 import HeroCard from "../../components/czerwiec/HeroCard";
@@ -23,6 +23,8 @@ import {
   interviewVideos,
   interviewPlaylist,
   STOP_COUNT,
+  fotorelacjaHighlights,
+  FOTORELACJA_COUNT,
   stations,
   walks,
   mediaGroups,
@@ -298,7 +300,12 @@ export default function Lazaret() {
 
       <section id="fotorelacja" className="container section">
         <h2 className="section__title">Fotorelacja z pikniku</h2>
-        <Gallery photos={photos.piknik} label="Fotorelacja z pikniku Powstańczy Lazaret ’56" limit={12} />
+        <Gallery photos={fotorelacjaHighlights} label="Fotorelacja z pikniku Powstańczy Lazaret ’56" grid />
+        <p className="center">
+          <Link to="/czerwiec56/fotorelacja" className="button button--june">
+            <FaCamera aria-hidden="true" /> Zobacz całą fotorelację ({FOTORELACJA_COUNT} zdjęć)
+          </Link>
+        </p>
         <div className="video-row">
           <DriveVideo video={videos.relacja} />
         </div>
