@@ -8,6 +8,7 @@ import DriveVideo from "../../components/czerwiec/DriveVideo";
 import BookViewer from "../../components/BookViewer";
 import PosterFlip from "../../components/czerwiec/PosterFlip";
 import { YouTubeCard } from "../../components/czerwiec/YouTubeVideo";
+import StopCards from "../../components/czerwiec/StopCards";
 import {
   asset,
   event,
@@ -21,6 +22,7 @@ import {
   recordings,
   interviewVideos,
   interviewPlaylist,
+  STOP_COUNT,
   stations,
   walks,
   mediaGroups,
@@ -187,6 +189,12 @@ export default function Lazaret() {
             </li>
           ))}
         </ul>
+        <h3 id="przystanki" className="lazaret-subtitle walk-section-title">Spacer w {STOP_COUNT} przystankach</h3>
+        <p className="section__intro">
+          Od bramy W-3 dawnej Fabryki Lokomotyw i Wagonów na Wildzie do Poznańskich Krzyży na placu Mickiewicza – kliknij przystanek, żeby
+          przeczytać jego historię ze „Spacerownika poznańskiego” dr. Pawła Cieliczki.
+        </p>
+        <StopCards />
       </section>
 
       <section id="pamiec" className="section lazaret-wide">

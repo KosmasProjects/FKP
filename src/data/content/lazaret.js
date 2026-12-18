@@ -501,7 +501,6 @@ export const stations = [
 // --- Spacery i pamięć ---
 export const walks = [
   { title: "Spacerownik poznański – Śladami Poznańskiego Czerwca 1956", to: "/czerwiec56/spacerownik", note: "Paweł Cieliczko · czytaj online i pobierz PDF" },
-  { title: "Spacer w 31 przystankach – od bramy W-3 do Poznańskich Krzyży", to: "/czerwiec56/spacerownik#trasa", note: "każdy przystanek do czytania na stronie" },
   { title: "Czerwcowe ulice – Ulicznik poznański", to: "/czerwiec56/czerwcowe-ulice", note: "patroni ulic i placów związanych z Czerwcem ’56" },
   { title: "Fotorelacja ze spaceru śladami Poznańskiego Czerwca ’56" },
 ];

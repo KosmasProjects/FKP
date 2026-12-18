@@ -4773,3 +4773,12 @@ html.a11y-contrast .a11y-toggle {
 .interviews__subtitle {
   margin: 28px 0 10px;
 }
+
+.walk-section-title {
+  margin-top: 48px;
+  text-align: center;
+}
+
+a.walk-card__guide {
+  text-decoration: none;
+}
