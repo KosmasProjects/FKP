@@ -37,6 +37,11 @@ export const heroes = [
       "title": "Człowiek, który wiedział, co robić",
       "lead": "W opowieściach pracowników Raszei nazwisko dyrektora wraca przy sprawach pozornie mało bohaterskich: wolnych łóżkach, opatrunkach, jedzeniu, przydzielaniu zadań. Właśnie z tych drobnych decyzji wyłania się człowiek, który 28 czerwca 1956 roku wziął odpowiedzialność za cały szpital."
     },
+    "interview": {
+      "slug": "granatowicz",
+      "title": "„Szpital jest moim posterunkiem”",
+      "pages": 24
+    },
     "article": {
       "title": "Józef Granatowicz - Człowiek, który wiedział, co robić",
       "date": "2026-10-15",
@@ -112,6 +117,11 @@ export const heroes = [
       "title": "Dzień wolny siostry awany",
       "lead": "28 czerwca 1956 roku Aleksandra Banasiak miała wolne. Chciała obejrzeć sklepy, trochę pochodzić po Poznaniu i odebrać ojca z dworca. Gdy później usłyszała wołania rannych, włożyła fartuch. Jej najważniejszy dyżur zaczął się w dniu, w którym nie planowała pracować."
     },
+    "interview": {
+      "slug": "banasiak",
+      "title": "„Miałam wolne. Założyłam fartuch i wybiegłam”",
+      "pages": 20
+    },
     "article": {
       "title": "Aleksandra Banasiak - Dzień wolny siostry Awany",
       "date": "2026-10-25",
@@ -126,6 +136,11 @@ export const heroes = [
     "brochure": {
       "title": "Do dziś pamiętam jego twarz",
       "lead": "Aleksandra Kozłowska miała osiemnaście lat i pracowała w Raszei jako pomoc laboratoryjna. Nie była jeszcze wykwalifikowaną pielęgniarką. Gdy 28 czerwca 1956 roku zaczęto wołać o pomoc, wyszła z koleżankami po rannych. Bała się, ale wracała na ulicę."
+    },
+    "interview": {
+      "slug": "kozlowska",
+      "title": "„Do dziś pamiętam jego twarz”",
+      "pages": 14
     },
     "article": {
       "title": "Aleksandra Kozłowska-Siejek - Do dziś pamiętam jego twarz",
