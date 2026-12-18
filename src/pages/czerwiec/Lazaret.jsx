@@ -366,6 +366,25 @@ export default function Lazaret() {
             Dokumentacja publikacji – wszystkie kopie w PDF
           </Link>
         </p>
+
+        <h3 id="rozmowy" className="lazaret-subtitle">Rozmowy</h3>
+        <ul className="audio-list">
+          {recordings
+            .filter((rec) => !rec.src.includes("piknik-raszei"))
+            .map((rec) => (
+              <li key={rec.src}>
+                <p className="audio-list__head">
+                  {logos[rec.outlet] && <img className="audio-list__logo" src={logos[rec.outlet]} alt={rec.outlet} loading="lazy" />}
+                  <span>
+                    {rec.title} <span className="muted">({rec.duration})</span>
+                  </span>
+                </p>
+                <audio controls preload="none" src={rec.src} />
+              </li>
+            ))}
+        </ul>
+
+        <h3 className="lazaret-subtitle">Artykuły</h3>
         <div className="media-grid">
           {mediaGroups.map((group) => (
             <div key={group.outlet} className="media-group">
@@ -385,22 +404,6 @@ export default function Lazaret() {
           ))}
         </div>
 
-        <h3 id="rozmowy" className="lazaret-subtitle">Rozmowy</h3>
-        <ul className="audio-list">
-          {recordings
-            .filter((rec) => !rec.src.includes("piknik-raszei"))
-            .map((rec) => (
-              <li key={rec.src}>
-                <p className="audio-list__head">
-                  {logos[rec.outlet] && <img className="audio-list__logo" src={logos[rec.outlet]} alt={rec.outlet} loading="lazy" />}
-                  <span>
-                    {rec.title} <span className="muted">({rec.duration})</span>
-                  </span>
-                </p>
-                <audio controls preload="none" src={rec.src} />
-              </li>
-            ))}
-        </ul>
 
         <p className="lazaret-funding muted">{event.funding}</p>
       </section>
