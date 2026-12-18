@@ -43,14 +43,37 @@ const GLOS_WYSTAWA = "https://gloswielkopolski.pl/kule-wpadaly-do-sal-operacyjny
 const RADIO_BIMBA = "https://www.radiopoznan.fm/patronaty/bimba-w-historie-w-poznanskich-tramwajach";
 
 // Dodatkowe odnośniki pod pozycją: kopia tekstu u nas i kopia w Internet Archive.
-function ItemExtras({ item }) {
+// Jedna publikacja w „Mediach o nas” – kafelek jak przy rozmowach: logo, tytuł, autor i data, linki.
+function ArticleCard({ outlet, item }) {
   const copy = item.url && pressByUrl[item.url];
-  if (!item.local && !copy) return null;
+  const meta = [item.kind, item.date].filter(Boolean).join(" · ") || item.note;
   return (
-    <p className="link-list__extra">
-      {item.local && <Link to={item.local}>{item.localLabel || "czytaj u nas"}</Link>}
-      {copy && <Link to={`/czerwiec56/prasa/${copy.id}`}>kopia (PDF)</Link>}
-    </p>
+    <li className="article-card">
+      <p className="audio-list__head">
+        {logos[outlet] ? (
+          <img className="audio-list__logo" src={logos[outlet]} alt={outlet} loading="lazy" />
+        ) : (
+          <span className="article-card__outlet">{outlet}</span>
+        )}
+        <span>{item.title}</span>
+      </p>
+      {meta && <p className="article-card__meta muted">{meta}</p>}
+      <p className="article-card__links">
+        {item.url && (
+          <a href={item.url} target="_blank" rel="noopener noreferrer">
+            Czytaj na stronie <FaUpRightFromSquare aria-hidden="true" />
+          </a>
+        )}
+        {item.to && (
+          <Link to={item.to}>
+            Zobacz <FaArrowRight aria-hidden="true" />
+          </Link>
+        )}
+        {item.local && <Link to={item.local}>{item.localLabel || "Czytaj u nas"}</Link>}
+        {copy && <Link to={`/czerwiec56/prasa/${copy.id}`}>Kopia (PDF)</Link>}
+        {!item.url && !item.to && !item.local && <span className="muted">wkrótce</span>}
+      </p>
+    </li>
   );
 }
 
@@ -414,25 +437,11 @@ export default function Lazaret() {
         </ul>
 
         <h3 className="lazaret-subtitle">Artykuły</h3>
-        <div className="media-grid">
-          {mediaGroups.map((group) => (
-            <div key={group.outlet} className="media-group">
-              <h3 className="media-group__title">
-                {logos[group.outlet] ? <img className="media-group__logo" src={logos[group.outlet]} alt={group.outlet} loading="lazy" /> : group.outlet}
-              </h3>
-              {group.note && <p className="muted">{group.note}</p>}
-              <ul className="link-list link-list--compact">
-                {group.items.map((item) => (
-                  <li key={item.title + (item.url || "")}>
-                    <ItemLink item={item} />
-                    <ItemExtras item={item} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
+        <ul className="audio-list article-list">
+          {mediaGroups.flatMap((group) =>
+            group.items.map((item) => <ArticleCard key={group.outlet + item.title + (item.url || item.to || "")} outlet={group.outlet} item={item} />),
+          )}
+        </ul>
 
         <p className="lazaret-funding muted">{event.funding}</p>
       </section>

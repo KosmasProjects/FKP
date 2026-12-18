@@ -4811,3 +4811,38 @@ html.a11y-contrast .a11y-toggle {
 a.walk-card__guide {
   text-decoration: none;
 }
+
+/* Media o nas – artykuły w kafelkach jak rozmowy */
+.article-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.audio-list .article-card__meta {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.audio-list .article-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: auto 0 0;
+  font-size: 0.85rem;
+}
+
+.article-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-june);
+}
+
+.article-card__outlet {
+  flex-shrink: 0;
+  width: 88px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-june-dark);
+}
