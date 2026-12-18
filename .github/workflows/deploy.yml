@@ -57,7 +57,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          # cyber_Folks zamykał połączenie FTPS z GitHuba („Server sent FIN packet unexpectedly”) – zwykły FTP.
+          protocol: ftp
           local-dir: ./dist/
           server-dir: ./
 
