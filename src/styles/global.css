@@ -2135,6 +2135,28 @@ button {
   cursor: pointer;
 }
 
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr));
+  gap: 12px;
+  margin: 12px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.countdown-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s;
+}
+
+.countdown-grid a:hover img {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
 .poster-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));

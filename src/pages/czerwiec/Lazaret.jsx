@@ -213,6 +213,17 @@ export default function Lazaret() {
             <PosterFlip key={poster.src} front={poster} back={posterBack} />
           ))}
         </div>
+        <h3 className="lazaret-subtitle">Odliczanie do pikniku</h3>
+        <p className="muted">Od „2 tygodni” do „To już dziś!” – plakaty, którymi codziennie przypominaliśmy o spotkaniu z historią.</p>
+        <ol className="countdown-grid" aria-label="Plakaty odliczania do pikniku Powstańczy Lazaret ’56">
+          {photos.odliczanie.map((photo) => (
+            <li key={photo.src}>
+              <a href={photo.src} target="_blank" rel="noopener">
+                <img src={photo.thumb} alt="Plakat odliczania do pikniku" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ol>
         <div className="video-row video-row--tight">
           {invitations.map((video) => (
             <DriveVideo key={video.title} video={video} />
