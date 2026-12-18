@@ -501,7 +501,7 @@ export const stations = [
 // --- Spacery i pamięć ---
 export const walks = [
   { title: "Spacerownik poznański – Śladami Poznańskiego Czerwca 1956", to: "/czerwiec56/spacerownik", note: "Paweł Cieliczko · czytaj online i pobierz PDF" },
-  { title: "Trasa spaceru – 31 przystanków od bramy W-3 do Poznańskich Krzyży", to: "/czerwiec56/spacerownik#trasa", note: "lista przystanków z adresami" },
+  { title: "Spacer w 31 przystankach – od bramy W-3 do Poznańskich Krzyży", to: "/czerwiec56/spacerownik#trasa", note: "każdy przystanek do czytania na stronie" },
   { title: "Czerwcowe ulice – Ulicznik poznański", to: "/czerwiec56/czerwcowe-ulice", note: "patroni ulic i placów związanych z Czerwcem ’56" },
   { title: "Fotorelacja ze spaceru śladami Poznańskiego Czerwca ’56" },
 ];
@@ -643,9 +643,15 @@ export const spacerownikPodcast = {
   text: "Podcast prowadzi na spacer po dawnym Poznaniu. Przewodnikiem jest dr Paweł Cieliczko z Fundacji Kochania Poznania, a towarzyszy mu Łukasz Kaźmierczak z Radia Poznań.",
 };
 
-// 19 przystanków spaceru do czytania na stronie: public/czerwiec56/spacerownik/przystanki/NN.json (+ index.json).
+// Prolog i 31 przystanków spaceru do czytania na stronie – tekst i zdjęcia wyjęte z przewodnika w PDF:
+// public/czerwiec56/spacerownik/przystanki/NN.json (00 = prolog) + index.json.
+export const STOP_COUNT = 31;
 export const stopAsset = (file) => asset(`spacerownik/przystanki/${file}`);
-export const stopPath = (number) => `/czerwiec56/spacerownik/przystanek-${String(number).padStart(2, "0")}`;
+export const stopPath = (number) =>
+  number === 0 ? "/czerwiec56/spacerownik/prolog" : `/czerwiec56/spacerownik/przystanek-${String(number).padStart(2, "0")}`;
+export const stopLabel = (number) => (number === 0 ? "Prolog" : `Przystanek ${number}`);
+// Link otwierający przewodnik (czytnik PDF na stronie Spacerownika) na danej stronie.
+export const guidePagePath = (page) => `/czerwiec56/spacerownik#czytaj-${page}`;
 
 export const spacerownikStops = [
   [0, "Zanim nadszedł 28 czerwca…", "Z Wildy do śródmieścia · Poznań, 28 czerwca 1956 roku", 4],

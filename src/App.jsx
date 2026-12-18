@@ -67,9 +67,12 @@ function resolve(path) {
     return { title: `${hero.name} – Bohaterowie Czerwca ’56`, Component: Bohater, props: { hero } };
   }
 
-  // /czerwiec56/spacerownik/przystanek-NN (1–19)
+  // /czerwiec56/spacerownik/prolog i /czerwiec56/spacerownik/przystanek-NN (1–31)
+  if (path === "/czerwiec56/spacerownik/prolog") {
+    return { title: "Spacerownik poznański – Czerwiec ’56", Component: SpacerownikStop, props: { number: 0 } };
+  }
   const stopMatch = path.match(/^\/czerwiec56\/spacerownik\/przystanek-(\d{2})$/);
-  if (stopMatch && Number(stopMatch[1]) >= 1 && Number(stopMatch[1]) <= 19) {
+  if (stopMatch && Number(stopMatch[1]) >= 1 && Number(stopMatch[1]) <= 31) {
     return { title: "Spacerownik poznański – Czerwiec ’56", Component: SpacerownikStop, props: { number: Number(stopMatch[1]) } };
   }
 

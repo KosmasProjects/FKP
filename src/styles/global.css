@@ -2427,7 +2427,7 @@ button {
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 420px));
 }
 
-/* Spacerownik – podcast i 19 przystanków */
+/* Spacerownik – podcast, prolog i 31 przystanków */
 .podcast-box {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2500,6 +2500,8 @@ button {
 }
 
 .walk-card__image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2526,6 +2528,48 @@ button {
   flex-direction: column;
   gap: 6px;
   padding: 26px 16px 16px;
+}
+
+.walk-grid__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.walk-grid__item .walk-card {
+  flex: 1;
+  height: auto;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.walk-card__guide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-top: 1px solid rgb(0 0 0 / 0.07);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-june);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.walk-card__guide:hover {
+  text-decoration: underline;
+}
+
+.walk-card__kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-june);
 }
 
 .walk-card__title {
@@ -2557,6 +2601,48 @@ button {
 
 .walk-article__place svg {
   color: var(--color-june);
+}
+
+.walk-article__guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.walk-article__guide a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-june);
+}
+
+.walk-article__figure {
+  margin: 0 0 24px;
+}
+
+.walk-article__figure .walk-article__image {
+  margin: 0;
+}
+
+.walk-article__figure figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.walk-article__quote {
+  margin: 1.2em 0 1.2em 1em;
+  padding-left: 18px;
+  border-left: 3px solid rgb(0 0 0 / 0.12);
+  font-style: italic;
+  color: #3b4652;
+}
+
+.walk-article__quote p {
+  margin: 0;
 }
 
 .walk-article__image {

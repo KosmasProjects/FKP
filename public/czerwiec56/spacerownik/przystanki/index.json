@@ -1,154 +1,290 @@
 [
  {
-  "number": 1,
+  "number": 0,
   "title": "Zanim nadszedł 28 czerwca…",
-  "address": "Wilda · ul. 28 Czerwca 1956 r. przy Rynku Wildeckim",
+  "address": "Z Wildy do śródmieścia · Poznań, 28 czerwca 1956 roku",
+  "page": 4,
   "image": true,
-  "words": 4445,
-  "lead": "Wędrówkę szlakiem Poznańskiego Czerwca 1956 roku rozpoczniemy na ulicy, na której to wszystko się rozpoczęło. Ulica 28 Czerwca 1956 roku to jedna z najważniejszych ulic polskiej historii. Ona właśnie…"
+  "words": 4549,
+  "lead": "Proszę przyjrzeć się tym młodym ludziom. Kiedy fotograf nacisnął spust migawki, szli już Świętym Marcinem. Na ulicznych tabliczkach widniała wówczas nazwa „Czerwonej Armii”. Nad głowami nieśli dwa słowa. „Żądamy chleba”. Żeby się dowiedzieć, dlaczego po chleb…"
+ },
+ {
+  "number": 1,
+  "title": "Stąd ruszyła poznańska lokomotywa",
+  "address": "Ul. 28 Czerwca 1956 r. 223/229 · miniatura Poznańskich Krzyży przy bramie W-3",
+  "page": 16,
+  "image": true,
+  "words": 1473,
+  "lead": "Opowieść o samym czwartkowym poranku rozpocznę od miejsca, w którym to wszystko się zaczęło. Zostańmy jeszcze w pobliżu bramy prowadzącej do dawnego Wydziału W-3 Zakładów Cegielskiego, czyli do Fabryki Lokomotyw i Wagonów. Z tej bramy pierwsi robotnicy wyszli…"
  },
  {
   "number": 2,
-  "title": "Stąd ruszyła poznańska lokomotywa",
-  "address": "Fabryka Wagonów i Lokomotyw · brama W-3",
+  "title": "Stanisław Matyja – stolarz bohater",
+  "address": "Wydział W-3 · tablica Stanisława Matyi w hali fabrycznej",
+  "page": 21,
   "image": true,
-  "words": 1327,
-  "lead": "Opowieść o Poznańskim Czerwcu rozpocznę od miejsca, w którym to wszystko się rozpoczęło. Zatrzymajmy się w pobliżu bramy prowadzącej do dawnego Wydziału W-3 Zakładów Cegielskiego, czyli do Fabryki…"
+  "words": 1151,
+  "lead": "Zatrzymajmy się jeszcze przy bramie W-3. Żeby zobaczyć tablicę, o której chcę teraz opowiedzieć, trzeba by wejść do jednej z fabrycznych hal."
  },
  {
   "number": 3,
-  "title": "Gdy zabrzmiał drugi buczek u Cegielskiego",
-  "address": "Zakłady H. Cegielski · brama główna przy ul. 28 Czerwca 1956 r.",
+  "title": "Fabryka Lokomotyw i Wagonów",
+  "address": "Brama W-3 · tablica na granitowym słupie przy wejściu do fabryki",
+  "page": 24,
   "image": true,
-  "words": 1912,
-  "lead": "Spod bramy Fabryki Wagonów wyruszamy w kierunku centrum miasta, idąc drogą, jaką pokonali robotnicy Cegielskiego. Po kilkudziesięciu metrach znajdujemy się na niewielkim placyku przed budynkami…"
+  "words": 679,
+  "lead": "Przed bramą dzisiejszej Fabryki Pojazdów Szynowych, tuż obok miniatury Poznańskich Krzyży, stoi granitowy słup. Na nim umieszczono odlaną z brązu tablicę projektu profesora Józefa Petruka. Przeczytamy na niej:"
  },
  {
   "number": 4,
-  "title": "To idzie robotnicza Wilda",
-  "address": "Wilda · ul. Robocza 4, przed dawną bramą ZNTK",
+  "title": "Pamięci Cegielszczaków",
+  "address": "Ul. 28 Czerwca 1956 r. · obelisk przed dawną dyrekcją HCP",
+  "page": 27,
   "image": true,
-  "words": 3464,
-  "lead": "Robotnicza Wilda była tą dzielnicą Poznania, na której ulice wyszli zdesperowani robotnicy. To, jak poszczególne osoby łączyły się w grupy, a grupy zlewały się w wielkie morze, którego fala wylewała…"
+  "words": 274,
+  "lead": "Po drodze do centrum miasta zatrzymajmy się przed dawną dyrekcją Zakładów im. Józefa Stalina w Poznaniu (ZISPO). Na skwerku przed biurowcami stoi obelisk upamiętniający Cegielszczaków."
  },
  {
   "number": 5,
-  "title": "Niech świat zobaczy naszą biedę",
-  "address": "Międzynarodowe Targi Poznańskie · pawilon nr 11",
+  "title": "Gdy zabrzmiał drugi buczek u Cegielskiego",
+  "address": "Zakłady H. Cegielski · brama główna przy ul. 28 Czerwca 1956 r.",
+  "page": 29,
   "image": true,
-  "words": 1511,
-  "lead": "Jubileuszowe, XXV Międzynarodowe Targi Poznańskie, odbywające się w 1956 roku, są wydarzeniem nierozerwalnie związanym z Poznańskim Czerwcem. Można nawet zaryzykować twierdzenie, że stały się one dla…"
+  "words": 2514,
+  "lead": "Przystańmy przed bramą główną Cegielskiego. Za chwilę będę Państwa prosił, żebyście obeszli stojącą przy niej tablicę. Kto popatrzy na nią tylko od ulicy, może nie zauważyć drugiej. A jest tu jeszcze i trzecia, zupełnie do tamtych niepodobna."
  },
  {
   "number": 6,
-  "title": "Pochód przechodzi manifestacyjnie przez główne ulice Śródmieścia",
-  "address": "Jeżyce · dawna zajezdnia tramwajowa przy ul. Gajowej",
+  "title": "Ulica murali",
+  "address": "Ul. 28 Czerwca 1956 r. · od Cegielskiego po Górną i Dolną Wildę",
+  "page": 37,
   "image": true,
-  "words": 2184,
-  "lead": "Raport Komitetu do Spraw Bezpieczeństwa Publicznego bardzo krytycznie wyraża się o szlaku, jakim podążała przez miasto robotnicza manifestacja."
+  "words": 854,
+  "lead": "Ulica 28 Czerwca 1956 roku to najbardziej „zbuntowana” poznańska ulica. Nią szła pierwsza wielka robotnicza manifestacja w Polsce Ludowej, ona budziła strach władz w kolejnych latach, ona też pozbyła się wreszcie patronatu komunistycznego zbrodniarza Feliksa…"
  },
  {
   "number": 7,
-  "title": "Czekając na Cyrankiewicza",
-  "address": "Plac Adama Mickiewicza · przed Zamkiem Cesarskim",
+  "title": "Konrad Doberschuetz. Kołysanka dla Romka",
+  "address": "Ul. 28 Czerwca 1956 r. 115 · kamienica przy Rynku Wildeckim",
+  "page": 40,
   "image": true,
-  "words": 2868,
-  "lead": "Robotnicy zgromadzeni na placu Wolności przeszli następnie ulicami 27 Grudnia i Czerwonej Armii (Św. Marcin) ku placowi Stalina (pl. Adama Mickiewicza), gdzie znajdowały się najważniejsze budynki w…"
+  "words": 1632,
+  "lead": "Przy Rynku Wildeckim chciałbym Państwa zatrzymać przed bramą jeszcze jednego domu. Dość łatwo go odnaleźć. Na jasnym obramieniu bramy umieszczono numer 115, a tuż obok, na ścianie z czerwonej cegły, zawieszono tablicę. Po prawej stronie widzimy na niej…"
  },
  {
   "number": 8,
-  "title": "Lud wkracza na salony",
-  "address": "Święty Marcin · dawny gmach Komitetu Wojewódzkiego PZPR",
+  "title": "Trzej studenci i pusta teczka",
+  "address": "Plac Marii Skłodowskiej-Curie 5 · rektorat Politechniki Poznańskiej",
+  "page": 45,
   "image": true,
-  "words": 2451,
-  "lead": "Pozostaniemy jeszcze trochę w rejonie placu Mickiewicza, bo to tutaj właśnie doszło do zdarzeń, które zmieniły charakter wydarzeń, tu zakończyła się pokojowa demonstracja robotnicza, tu rozpoczęły…"
+  "words": 434,
+  "lead": "Z Rynku Wildeckiego na Politechnikę Poznańską dojdziemy w kilka minut. Podejrzewam, że niejeden z Państwa przerwałby mi w tym miejscu i poradził, żebym się dobrze przyjrzał planowi Poznania. Gdzie Wilda, a gdzie Piotrowo? Otóż mam na myśli ten gmach…"
  },
  {
   "number": 9,
-  "title": "Zdobycie poznańskiej Bastylii",
-  "address": "Ul. Młyńska · więzienie",
+  "title": "To idzie robotnicza Wilda",
+  "address": "Wilda · ul. Robocza 4, przed dawną bramą ZNTK",
+  "page": 47,
   "image": true,
-  "words": 2890,
-  "lead": "Wystąpienie Wincentego Kraśki na placu Zamkowym przerwane zostało pytaniem o losy Czesława Rutkowskiego, jednego z organizatorów strajku w ZNTK, który aresztowany został w nocy przez Urząd…"
+  "words": 3030,
+  "lead": "Jak wyglądała owego ranka robotnicza Wilda? Przy ulicy Dolina mieszkał wówczas poeta Franciszek Fenikowski. Widział, jak pojedynczy ludzie łączyli się w grupy, a grupy zlewały się w jedno wielkie morze, którego fala parła ku śródmieściu. Jeszcze w 1956 roku…"
  },
  {
   "number": 10,
-  "title": "Niech świat o nas usłyszy",
-  "address": "Ul. Berwińskiego · siedziba poznańskiej rozgłośni",
+  "title": "Polacy, Węgrzy i Międzynarodowe Targi Poznańskie",
+  "address": "Ul. Stanisława Matyi · pomnik pomocy Węgrom przy wejściu na dworzec Poznań Główny",
+  "page": 55,
   "image": true,
-  "words": 2001,
-  "lead": "W wielu relacjach uczestników Poznańskiego Czerwca ’56 pojawia się sprawa wagi, jaką manifestanci przywiązywali do przekazania opinii publicznej wiadomości o swoich postulatach i prawdziwego obrazu…"
+  "words": 715,
+  "lead": "Pójdźmy teraz ulicą Roboczą, tak jak szli nią wówczas poznańscy robotnicy. Po kilkuset metrach dotrzemy do ulicy, której od 2010 roku patronuje przywódca strajku u Cegielskiego. Pamiętają Państwo stolarza z W-3? To właśnie Stanisław Matyja."
  },
  {
   "number": 11,
-  "title": "Zagłuszarka na ZUS",
-  "address": "Jeżyce · gmach ZUS u zbiegu ulic Dąbrowskiego i Kochanowskiego",
+  "title": "Niech świat zobaczy naszą biedę",
+  "address": "Międzynarodowe Targi Poznańskie · pawilon nr 11",
+  "page": 58,
   "image": true,
-  "words": 372,
-  "lead": "W budynku ZUS u zbiegu ulic Dąbrowskiego i Kochanowskiego mieściło się dziesięć instytucji państwowych i społecznych. Kiedy demonstracja robotnicza przechodziła obok gmachu, wzywano ich pracowników,…"
+  "words": 1589,
+  "lead": "Przy bramie Cegielskiego, przed warsztatami kolejowymi na Roboczej, a nawet w holu dworca zatrzymywaliśmy się przed pomnikami i tablicami pamiątkowymi. Na teren Międzynarodowych Targów Poznańskich przyprowadziłem Państwa z zupełnie innego powodu. Gdybyśmy 28…"
  },
  {
   "number": 12,
-  "title": "Trzy dzielne kobiety",
-  "address": "Ul. Kochanowskiego · Pomnik Poległych w Powstaniu Poznańskim",
+  "title": "Szkoła, która zaprasza swoich patronów",
+  "address": "Ul. Śniadeckich 54/58 · Zespół Szkół Handlowych im. Bohaterów Poznańskiego Czerwca ’56",
+  "page": 63,
   "image": true,
-  "words": 3031,
-  "lead": "Stanisław Matyja – przewodzący demonstracji poznańskich robotników w dniu 28 czerwca 1956 roku – wskazał tylko jedno miejsce, które starannie starał się ominąć, gdy szli pochodem przez ulice…"
+  "words": 349,
+  "lead": "Proszę sobie wyobrazić, że dyrektor poznańskiej szkoły, przygotowując uroczystość z okazji dwudziestej rocznicy nadania jej imienia, zwraca się do nauczycieli z pytaniem, czy aby nie zapomnieli zaprosić na nią patronów. W szkole imienia Karola Marcinkowskiego…"
  },
  {
   "number": 13,
-  "title": "Urząd Bezpieczeństwa",
-  "address": "Ul. Kochanowskiego 2a · dawna siedziba Urzędu Bezpieczeństwa",
+  "title": "Pochód przechodzi manifestacyjnie przez główne ulice Śródmieścia",
+  "address": "Jeżyce · dawna zajezdnia tramwajowa przy ul. Gajowej",
+  "page": 65,
   "image": true,
-  "words": 225,
-  "lead": "Siedziba Wojewódzkiego Urzędu do spraw Bezpieczeństwa Publicznego przy ul. Kochanowskiego stała się centralnym punktem, wokół którego koncentrowały się walki uliczne w dniu 28 czerwca 1956 roku. W…"
+  "words": 2237,
+  "lead": "Którędy szli demonstranci? Trasę pochodu odtworzyli w swoim raporcie autorzy z Komitetu do Spraw Bezpieczeństwa Publicznego. Wybór ulic wyraźnie im się nie spodobał."
  },
  {
   "number": 14,
-  "title": "Poznańskie dzieci",
-  "address": "Ul. Dąbrowskiego 41 · tablica Romka Strzałkowskiego",
+  "title": "Czekając na Cyrankiewicza",
+  "address": "Plac Adama Mickiewicza · przed Zamkiem Cesarskim",
+  "page": 72,
   "image": true,
-  "words": 2439,
-  "lead": "Wróćmy teraz do ulicy Dąbrowskiego i przejdźmy nią około dwieście metrów w kierunku Rynku Jeżyckiego. Mijane budynki niewiele różnią się od tych, które widzieli poznańscy robotnicy, którzy…"
+  "words": 2841,
+  "lead": "Robotnicy zgromadzeni na placu Wolności przeszli następnie ulicami 27 Grudnia i Czerwonej Armii (Św. Marcin) ku placowi Stalina (pl. Adama Mickiewicza), gdzie znajdowały się najważniejsze budynki w mieście. To w nich zapadały najważniejsze decyzje. W budynku…"
  },
  {
   "number": 15,
-  "title": "Peter Mansfeld",
-  "address": "Jeżyce · narożnik ulic Petera Mansfelda i Romka Strzałkowskiego",
+  "title": "Lud wkracza na salony",
+  "address": "Święty Marcin · dawny gmach Komitetu Wojewódzkiego PZPR",
+  "page": 79,
   "image": true,
-  "words": 1922,
-  "lead": "Schodzimy około 100 metrów w dół ulicą Romka Strzałkowskiego i docieramy do ślepego zaułka prowadzącego na podwórza komendy wojewódzkiej policji. Uliczka ta nosi imię Petera Mansfelda, a o postaci…"
+  "words": 2427,
+  "lead": "Zostańmy jeszcze na placu Mickiewicza. Tutaj skończyła się pokojowa demonstracja robotnicza. Tutaj też zaczęło się to, co niektórzy nazywają Powstaniem Poznańskim."
  },
  {
   "number": 16,
-  "title": "Szpital im. Raszei",
-  "address": "Jeżyce · u zbiegu ulic Mickiewicza i Poznańskiej",
+  "title": "Zdobycie poznańskiej Bastylii",
+  "address": "Ul. Młyńska 1 · tablica na murze aresztu śledczego",
+  "page": 85,
   "image": true,
-  "words": 1688,
-  "lead": "Schodząc w dół ulicy Kochanowskiego, docieramy do ul. Poznańskiej, przy której zbiegu z ul. Mickiewicza znajduje się szpital im. Franciszka Raszei. Rankiem 28 czerwca 1956 roku jego personel nie…"
+  "words": 1931,
+  "lead": "Proszę stanąć przed więzieniem przy ulicy Młyńskiej 1 i poszukać w jego murze dziury. Przez tę dziurę żaden z więźniów, nawet najszczuplejszy, nie zdołałby się przecisnąć. Wyłom w ceglanym murze, a pod nim stosik cegieł, zobaczymy bowiem u dołu pamiątkowej…"
  },
  {
   "number": 17,
-  "title": "Janusz Kulas",
-  "address": "Ul. Janusza Kulasa · areszt przy ul. Młyńskiej",
+  "title": "Dzieci Czerwca 56",
+  "address": "Ul. Młyńska 3 · wnęka przy wejściu do kamienicy",
+  "page": 90,
   "image": true,
-  "words": 3867,
-  "lead": "Idziemy dalej ulicą Poznańską wzdłuż ściany Szpitala im. Franciszka Raszei, przecinamy ul. Roosevelta i idziemy dalej pod wiaduktem, ulicą Libelta, a potem skręcamy w aleję Niepodległości i idziemy…"
+  "words": 416,
+  "lead": "Spod jedynki podejdźmy pod trójkę. Kto, posłuchawszy mojej rady, będzie szedł ulicą Młyńską z głową zadartą do góry, wypatrując kolejnej pamiątkowej tablicy, ten minie zapewne obu chłopców, których chciałbym Państwu przedstawić."
  },
  {
   "number": 18,
-  "title": "Stanisław Hejmowski",
-  "address": "Ul. Młyńska · gmach sądu",
+  "title": "Niech świat o nas usłyszy",
+  "address": "Ul. Berwińskiego · siedziba poznańskiej rozgłośni",
+  "page": 92,
   "image": true,
-  "words": 3233,
-  "lead": "Stanisław Hejmowski to adwokat, którego nazwisko nierozerwalnie związane jest z Poznańskim Czerwcem i pokazowymi procesami, jakie po wydarzeniach czerwcowych wytoczone zostały przez władze ludowe. W…"
+  "words": 2075,
+  "lead": "Zatrzymajmy się przed rozgłośnią Polskiego Radia przy ulicy Berwińskiego. Wielu poznaniaków wspominało, z jakim przejęciem czekali 28 czerwca na komunikat o tym, co się dzieje w mieście. Byli też tacy, którzy przyszli tutaj, żeby taki komunikat nadać. Tego…"
  },
  {
   "number": 19,
+  "title": "Zagłuszarka na ZUS",
+  "address": "Jeżyce · gmach ZUS u zbiegu ulic Dąbrowskiego i Kochanowskiego",
+  "page": 98,
+  "image": true,
+  "words": 372,
+  "lead": "W budynku ZUS u zbiegu ulic Dąbrowskiego i Kochanowskiego mieściło się dziesięć instytucji państwowych i społecznych. Kiedy demonstracja robotnicza przechodziła obok gmachu, wzywano ich pracowników, żeby do niej dołączyli. Wielu to uczyniło i znalazło się…"
+ },
+ {
+  "number": 20,
+  "title": "Trzy dzielne kobiety",
+  "address": "Skwer Trzech Tramwajarek · u zbiegu ulic Dąbrowskiego i Kochanowskiego",
+  "page": 100,
+  "image": true,
+  "words": 2241,
+  "lead": "Zatrzymajmy się na skwerze u zbiegu ulic Dąbrowskiego i Kochanowskiego, niemal naprzeciwko gmachu, z którego zrzucono zagłuszarkę. Przez długie lata skwer ten nie miał nazwy. W 2018 roku z inicjatywy Fundacji Kochania Poznania otrzymał imię Trzech Tramwajarek."
+ },
+ {
+  "number": 21,
+  "title": "Pomnik Poległych w Powstaniu Poznańskim",
+  "address": "Ul. Kochanowskiego · naprzeciw dawnej siedziby Urzędu Bezpieczeństwa",
+  "page": 106,
+  "image": true,
+  "words": 1346,
+  "lead": "Od tablicy Trzech Tramwajarek przejdźmy na ulicę Kochanowskiego. Zatrzymajmy się przed głazem, na którym przysiadł orzeł. Proszę teraz odwrócić się plecami do pomnika. Patrzymy w okna, przed którymi stanęły ze sztandarem Helena Przybyłek, Stanisława Sobańska…"
+ },
+ {
+  "number": 22,
+  "title": "I te strzały… były do ludzi",
+  "address": "Ul. Kochanowskiego 2a · tablica na ścianie dawnej siedziby UB",
+  "page": 110,
+  "image": true,
+  "words": 1294,
+  "lead": "Przejdźmy na drugą stronę ulicy Kochanowskiego. Popatrzmy na ścianę gmachu pod numerem 2a. Ktoś jakby przed chwilą zdjął marynarkę i przewiesił ją przez wystające z muru cegły. Przyjrzyjmy się uważniej. Widać w niej ślady po kulach."
+ },
+ {
+  "number": 23,
+  "title": "Poznańskie dzieci",
+  "address": "Ul. Dąbrowskiego 41 · tablica Romka Strzałkowskiego",
+  "page": 114,
+  "image": true,
+  "words": 2596,
+  "lead": "Wróćmy teraz do ulicy Dąbrowskiego i przejdźmy nią około dwieście metrów w kierunku Rynku Jeżyckiego. Mijane budynki niewiele różnią się od tych, które widzieli poznańscy robotnicy, którzy przemierzali miasto podczas tych gorących, czerwcowych godzin. Na…"
+ },
+ {
+  "number": 24,
+  "title": "Peter Mansfeld",
+  "address": "Jeżyce · narożnik ulic Petera Mansfelda i Romka Strzałkowskiego",
+  "page": 121,
+  "image": true,
+  "words": 2172,
+  "lead": "Schodzimy około 100 metrów w dół ulicą Romka Strzałkowskiego i docieramy do ślepego zaułka prowadzącego na podwórza komendy wojewódzkiej policji. Uliczka ta nosi imię Petera Mansfelda, a o postaci patrona przypomina dwujęzyczna tablica umieszczona na fasadzie…"
+ },
+ {
+  "number": 25,
+  "title": "Szpital im. Franciszka Raszei",
+  "address": "Ul. Adama Mickiewicza 2 · tablica przy wejściu do szpitala",
+  "page": 128,
+  "image": true,
+  "words": 2350,
+  "lead": "Wróćmy na ulicę Kochanowskiego. Schodząc nią w dół, dojdziemy do ulicy Poznańskiej. Na rogu Poznańskiej i Mickiewicza stoi szpital im. Franciszka Raszei. Rankiem 28 czerwca 1956 roku nikt z personelu nie przypuszczał, że właśnie ten dzień poznaniacy…"
+ },
+ {
+  "number": 26,
+  "title": "Dwa powstańcze lazarety doktora Granatowicza",
+  "address": "Jeżyce · skwer doktora Józefa Granatowicza u zbiegu ulic Poznańskiej i Jeżyckiej",
+  "page": 135,
+  "image": true,
+  "words": 682,
+  "lead": "Zanim odejdziemy od szpitala, chciałbym Państwu pokazać jeszcze jedną tablicę. Po prawej stronie widzimy twarz doktora Józefa Granatowicza, po lewej zaś, tuż nad jego nazwiskiem, gmach, przed którym stoimy. Proszę spojrzeć, ile miejsca poświęcono jednemu z…"
+ },
+ {
+  "number": 27,
+  "title": "Janusz Kulas",
+  "address": "Ul. Janusza Kulasa · areszt przy ul. Młyńskiej",
+  "page": 138,
+  "image": true,
+  "words": 3867,
+  "lead": "Ze skweru doktora Granatowicza ruszamy dalej ulicą Poznańską. Zostawiamy za sobą szpital im. Franciszka Raszei, przecinamy ulicę Roosevelta i idziemy dalej pod wiaduktem, ulicą Libelta, a potem skręcamy w aleję Niepodległości i idziemy ku Cytadeli. Dochodzimy…"
+ },
+ {
+  "number": 28,
+  "title": "Niezłomni obrońcy",
+  "address": "U zbiegu ulic Solnej i Stanisława Hejmowskiego · pomnik adwokatów",
+  "page": 147,
+  "image": true,
+  "words": 666,
+  "lead": "Proszę mi pokazać w Poznaniu miejsce, w którym prokuratorzy, udając się rano do pracy, muszą się liczyć z tym, że po drodze spotkają adwokata. Domyślam się, że bez większego trudu wskażą mi Państwo kilka takich miejsc. A gdybym dodał, że ów adwokat od…"
+ },
+ {
+  "number": 29,
+  "title": "Stanisław Hejmowski",
+  "address": "Al. Marcinkowskiego 32 · tablica przy sali rozpraw nr 100",
+  "page": 150,
+  "image": true,
+  "words": 3312,
+  "lead": "Na tablicy obok sali numer 100, pomiędzy Michałem Grzegorzewiczem a Gerardem Kujankiem, widnieje nazwisko Stanisława Hejmowskiego. Przed chwilą szliśmy ulicą jego imienia. Znacznie wcześniej, na Wildzie, spotkaliśmy się z nim jako obrońcą poety. Zastanawiam…"
+ },
+ {
+  "number": 30,
+  "title": "Ratusz w podziemiach Zamku",
+  "address": "Święty Marcin 80/82 · wejście do Muzeum Powstania Poznańskiego – Czerwiec 1956",
+  "page": 159,
+  "image": true,
+  "words": 323,
+  "lead": "Zaprowadziłem Państwa po raz drugi do Zamku. Pamiętają Państwo zapewne, że kiedy byliśmy tu po raz pierwszy, czekaliśmy razem z poznańskimi robotnikami, aż z Warszawy przyjedzie do nich premier Józef Cyrankiewicz. Dziś zejdziemy do podziemi."
+ },
+ {
+  "number": 31,
   "title": "Pomnik Poznańskiego Czerwca 1956",
   "address": "Plac Adama Mickiewicza · Poznańskie Krzyże",
+  "page": 161,
   "image": true,
-  "words": 4288,
-  "lead": "Nasz spacer śladami Poznańskiego Czerwca zakończyć się musi w miejscu, które w szczególny sposób kojarzy się z wydarzeniami Poznańskiego Czerwca 1956 roku, a także z utrwaleniem i podtrzymywaniem…"
+  "words": 4280,
+  "lead": "Gdzie zakończyć naszą wędrówkę? Gdybym zadał Państwu to pytanie, zanim jeszcze ruszyliśmy spod bramy Cegielskiego, pewnie i tak spotkalibyśmy się tutaj, na placu Adama Mickiewicza. To tu 28 czerwca 1981 roku, w dwudziestą piątą rocznicę Czarnego Czwartku,…"
  }
 ]
