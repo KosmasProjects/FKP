@@ -1,13 +1,13 @@
 // Quiz „Co wiesz o swojej Patronce?” o Jadwidze Zamoyskiej (materiały: PD_quiz_Jadwiga_Zamoyska).
-// Klucz odpowiedzi i komentarze są tylko na serwerze (public/api/quiz.php), żeby nie dało się
-// ich podejrzeć w kodzie strony. Pytania mają stałe id – w rundzie „po” kolejność jest losowana.
+// Klucz odpowiedzi i komentarze są tylko na serwerze (public/api/quiz.php) – uczestnik widzi na końcu
+// sam wynik (po drugiej rundzie), a omówienie pokazuje prowadzący. W rundzie „po” kolejność jest losowana.
 
 export const quiz = {
   id: "zamoyska",
   path: "/quiz-zamoyska",
   title: "Co wiesz o swojej Patronce?",
   subtitle: "Quiz o Jadwidze Zamoyskiej",
-  minutes: 5,
+  minutes: 15,
   letters: ["A", "B", "C", "D"],
 };
 

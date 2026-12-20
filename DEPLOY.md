@@ -138,4 +138,4 @@ wartość = wybrane hasło. Przy następnej wysyłce workflow zapisze na serwerz
 (`api/quiz-config.php`). Zmiana hasła = zmiana sekretu i ponowne *Run workflow*.
 
 Kody QR i instrukcja dla nauczycieli: `/quiz-zamoyska/prowadzacy`
-(`?runda=przed` i `?runda=po` – dwie rundy badania przyrostu wiedzy, bez parametru – quiz otwarty).
+(`?runda=przed` i `?runda=po` – dwie rundy badania przyrostu wiedzy, łączone po imieniu uczestnika; bez parametru – quiz otwarty). Uczestnik nie widzi poprawnych odpowiedzi – klucz z omówieniem jest w statystykach.

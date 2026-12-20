@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FaArrowLeft, FaArrowRight, FaCheck, FaClock, FaXmark } from "react-icons/fa6";
+import { FaArrowLeft, FaArrowRight, FaCheck, FaClock } from "react-icons/fa6";
 import { Link } from "../../router";
-import { quiz, quizRounds, quizQuestions, quizSections, quizSources } from "../../data/content/quizZamoyska";
+import { quiz, quizRounds, quizQuestions, quizSections } from "../../data/content/quizZamoyska";
 
 const API = `${import.meta.env.BASE_URL}api/quiz.php`;
 
@@ -34,7 +34,6 @@ function Start({ round, onStart }) {
         <li>
           <FaClock aria-hidden="true" /> {quiz.minutes} minut na całość
         </li>
-        <li>anonimowo – bez imienia i nazwiska</li>
       </ul>
       <form
         className="quiz-form"
@@ -43,18 +42,20 @@ function Start({ round, onStart }) {
           if (ready) onStart({ code: code.trim(), klass: klass.trim() });
         }}
       >
+        <label>
+          Twoje imię {!school && <span className="muted">(nieobowiązkowo)</span>}
+          <input value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" maxLength={40} required={school} placeholder="np. Ola K." />
+          <small>
+            {school
+              ? "Wpisz imię i pierwszą literę nazwiska – dokładnie tak samo w obu rundach quizu."
+              : "Możesz wpisać imię albo pseudonim."}
+          </small>
+        </label>
         {school && (
-          <>
-            <label>
-              Kod ucznia
-              <input value={code} onChange={(e) => setCode(e.target.value)} inputMode="text" autoComplete="off" maxLength={12} required placeholder="np. 037" />
-              <small>Wpisz kod z kartki – ten sam w obu rundach.</small>
-            </label>
-            <label>
-              Klasa <span className="muted">(nieobowiązkowo)</span>
-              <input value={klass} onChange={(e) => setKlass(e.target.value)} autoComplete="off" maxLength={20} placeholder="np. 3b" />
-            </label>
-          </>
+          <label>
+            Klasa <span className="muted">(nieobowiązkowo)</span>
+            <input value={klass} onChange={(e) => setKlass(e.target.value)} autoComplete="off" maxLength={20} placeholder="np. 3b" />
+          </label>
         )}
         <button type="submit" className="button button--june" disabled={!ready}>
           Rozpocznij quiz <FaArrowRight aria-hidden="true" />
@@ -64,7 +65,8 @@ function Start({ round, onStart }) {
   );
 }
 
-function Results({ round, answers, result, order }) {
+// Uczestnik nie widzi poprawnych odpowiedzi – omawia je prowadzący po drugiej rundzie.
+function Results({ round, result }) {
   if (round === "przed") {
     return (
       <div className="quiz-card quiz-card--center">
@@ -72,64 +74,24 @@ function Results({ round, answers, result, order }) {
           <FaCheck aria-hidden="true" />
         </p>
         <h2>Dziękujemy! Odpowiedzi zapisane.</h2>
-        <p>Wynik i poprawne odpowiedzi poznasz po drugiej rundzie quizu. Zachowaj swój kod.</p>
+        <p>Swój wynik poznasz po drugiej rundzie quizu, na koniec spotkania.</p>
       </div>
     );
   }
-  const byId = Object.fromEntries(quizQuestions.map((q) => [q.id, q]));
   return (
-    <div className="quiz-results">
-      <div className="quiz-card quiz-card--center">
-        <p className="quiz-score">
-          {result.score}
-          <span>/{result.max}</span>
-        </p>
-        <h2>{result.score >= 16 ? "Świetnie!" : result.score >= 10 ? "Dobry wynik!" : "Dziękujemy za udział!"}</h2>
-        <p>Poniżej znajdziesz poprawne odpowiedzi i kilka słów o każdym pytaniu.</p>
-      </div>
-      <ol className="quiz-review">
-        {order.map((id) => {
-          const q = byId[id];
-          const correct = result.key[id].answer;
-          const mine = answers[id];
-          const ok = mine === correct;
-          return (
-            <li key={id} className={ok ? "is-ok" : "is-wrong"}>
-              <p className="quiz-review__q">
-                {ok ? <FaCheck aria-label="dobrze" /> : <FaXmark aria-label="źle" />} {q.question}
-              </p>
-              <p className="quiz-review__a">
-                Poprawna odpowiedź: <strong>{q.options[quiz.letters.indexOf(correct)]}</strong>
-                {!ok && (
-                  <>
-                    <br />
-                    Twoja odpowiedź: {mine ? q.options[quiz.letters.indexOf(mine)] : "brak"}
-                  </>
-                )}
-              </p>
-              <p className="quiz-review__c">{result.key[id].comment}</p>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="quiz-card">
-        <h3>Chcesz wiedzieć więcej?</h3>
-        <ul className="quiz-sources">
-          {quizSources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="quiz-card quiz-card--center">
+      <p className="quiz-score">
+        {result.score}
+        <span>/{result.max}</span>
+      </p>
+      <h2>{result.score >= 16 ? "Świetnie!" : result.score >= 10 ? "Dobry wynik!" : "Dziękujemy za udział!"}</h2>
+      <p>{round === "po" ? "Tyle pytań udało Ci się rozwiązać poprawnie. Poprawne odpowiedzi omówimy wspólnie." : "Tyle pytań udało Ci się rozwiązać poprawnie."}</p>
     </div>
   );
 }
 
 // Quiz „Co wiesz o swojej Patronce?” – wejście z kodu QR. ?runda=przed / ?runda=po to dwie rundy
-// badania przyrostu wiedzy (z kodem ucznia), bez parametru – quiz otwarty dla każdego.
+// badania przyrostu wiedzy (z imieniem uczestnika), bez parametru – quiz otwarty dla każdego.
 export default function QuizZamoyska() {
   const round = useMemo(roundFromUrl, []);
   const [stage, setStage] = useState("start"); // start | quiz | sending | done | error
@@ -292,10 +254,10 @@ export default function QuizZamoyska() {
           </div>
         )}
 
-        {stage === "done" && result && <Results round={round} answers={answers} result={result} order={order} />}
+        {stage === "done" && result && <Results round={round} result={result} />}
 
         <p className="quiz-footer muted">
-          Quiz przygotowany na podstawie materiałów PAN Biblioteki Kórnickiej. Odpowiedzi zapisujemy anonimowo, wyłącznie do statystyk.{" "}
+          Quiz przygotowany na podstawie materiałów PAN Biblioteki Kórnickiej. Odpowiedzi zapisujemy wyłącznie do statystyk spotkania.{" "}
           <Link to="/quiz-zamoyska/prowadzacy">Dla prowadzących</Link>
         </p>
       </section>

@@ -2,10 +2,11 @@
 /*
  * Quiz o Jadwidze Zamoyskiej – zapis odpowiedzi i statystyki (bez bazy danych).
  *
- * POST /api/quiz.php  {"action":"submit", "round":"przed|po|otwarty", "code":"037", "klass":"3b",
+ * POST /api/quiz.php  {"action":"submit", "round":"przed|po|otwarty", "code":"Ola K.", "klass":"3b",
  *                      "answers":{"1":"C",...}, "seconds":212}
- *   → zapisuje jedną linię JSON w pliku zamoyska.jsonl i zwraca wynik
- *     (w rundzie „przed” bez wyniku i klucza – zgodnie z metodą badania przyrostu wiedzy).
+ *   → zapisuje jedną linię JSON w pliku zamoyska.jsonl („code” = imię lub pseudonim uczestnika).
+ *     Uczestnik dostaje tylko wynik (w rundzie „przed” nawet nie wynik) – nigdy klucza:
+ *     poprawne odpowiedzi omawia prowadzący.
  * POST /api/quiz.php  {"action":"stats", "password":"…"}
  *   → wszystkie zapisane odpowiedzi (do strony /quiz-zamoyska/statystyki).
  *
@@ -105,7 +106,7 @@ if ($action === 'submit') {
     $record = [
         't' => gmdate('c'),
         'round' => $round,
-        'code' => clean_text(isset($body['code']) ? $body['code'] : '', 12),
+        'code' => clean_text(isset($body['code']) ? $body['code'] : '', 40),
         'klass' => clean_text(isset($body['klass']) ? $body['klass'] : '', 20),
         'answers' => $answers,
         'score' => $score,
@@ -118,11 +119,7 @@ if ($action === 'submit') {
     if ($round === 'przed') {
         reply(200, ['saved' => true, 'round' => $round]);
     }
-    $key = [];
-    foreach (QUIZ_KEY as $i => $index) {
-        $key[(string) ($i + 1)] = ['answer' => LETTERS[$index], 'comment' => QUIZ_COMMENTS[$i + 1]];
-    }
-    reply(200, ['saved' => true, 'round' => $round, 'score' => $score, 'max' => count(QUIZ_KEY), 'key' => $key]);
+    reply(200, ['saved' => true, 'round' => $round, 'score' => $score, 'max' => count(QUIZ_KEY)]);
 }
 
 if ($action === 'stats') {

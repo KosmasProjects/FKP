@@ -11,9 +11,10 @@ const avg = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.leng
 const pct = (score) => (score / MAX) * 100;
 const day = (iso) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 const time = (iso) => new Date(iso).toLocaleString("pl-PL", { timeZone: "Europe/Warsaw", dateStyle: "short", timeStyle: "short" });
-const norm = (code) => code.trim().toUpperCase();
+// Imię wpisane w obu rundach: bez różnicy wielkości liter, kropek i podwójnych spacji.
+const norm = (code) => code.trim().toUpperCase().replace(/[.]/g, "").replace(/\s+/g, " ");
 
-// Analiza zgodna z „Jak zmierzyć przyrost wiedzy?”: pary według kodu, tylko kody z jednym wynikiem w każdej rundzie.
+// Analiza zgodna z „Jak zmierzyć przyrost wiedzy?”: pary według imienia, tylko imiona z jednym wynikiem w każdej rundzie.
 function analyse(records, key) {
   const byRound = { przed: [], po: [], otwarty: [] };
   records.forEach((r) => (byRound[r.round] || byRound.otwarty).push(r));
@@ -41,7 +42,7 @@ function analyse(records, key) {
     if (listBefore.length === 1 && listAfter && listAfter.length === 1) {
       const a = listBefore[0];
       const b = listAfter[0];
-      pairs.push({ code, klass: b.klass || a.klass, before: a.score, after: b.score, change: b.score - a.score });
+      pairs.push({ code: b.code, klass: b.klass || a.klass, before: a.score, after: b.score, change: b.score - a.score });
     }
   });
   pairs.sort((x, y) => y.change - x.change || y.after - x.after);
@@ -73,7 +74,7 @@ function analyse(records, key) {
 }
 
 function download(records) {
-  const head = ["czas", "runda", "kod", "klasa", "wynik", "sekundy", ...quizQuestions.map((q) => `p${q.id}`)];
+  const head = ["czas", "runda", "imię", "klasa", "wynik", "sekundy", ...quizQuestions.map((q) => `p${q.id}`)];
   const rows = records.map((r) => [time(r.t), r.round, r.code, r.klass, r.score, r.seconds, ...quizQuestions.map((q) => r.answers?.[q.id] || "")]);
   const csv = [head, ...rows].map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
@@ -221,14 +222,14 @@ function Report({ data }) {
           <h2>Nagrody książkowe</h2>
           <ul className="quiz-awards">
             <li>
-              Najlepszy wynik końcowy: <strong>{bestFinal}/20</strong> – kod{" "}
+              Najlepszy wynik końcowy: <strong>{bestFinal}/20</strong> –{" "}
               {byRound.po
                 .filter((r) => r.score === bestFinal)
-                .map((r) => r.code || "(bez kodu)")
+                .map((r) => r.code || "(bez imienia)")
                 .join(", ")}
             </li>
             <li>
-              Największy przyrost: <strong>+{bestGain} pkt</strong> – kod{" "}
+              Największy przyrost: <strong>+{bestGain} pkt</strong> –{" "}
               {pairs
                 .filter((p) => p.change === bestGain)
                 .map((p) => p.code)
@@ -250,7 +251,7 @@ function Report({ data }) {
             <table className="quiz-table">
               <thead>
                 <tr>
-                  <th>Kod</th>
+                  <th>Imię</th>
                   <th>Klasa</th>
                   <th>Przed</th>
                   <th>Po</th>
@@ -308,6 +309,40 @@ function Report({ data }) {
       )}
 
       <section>
+        <h2>Wszystkie wyniki ({records.length})</h2>
+        <div className="quiz-table-wrap">
+          <table className="quiz-table">
+            <thead>
+              <tr>
+                <th>Imię</th>
+                <th>Klasa</th>
+                <th>Runda</th>
+                <th>Wynik</th>
+                <th>Czas</th>
+                <th>Wysłano</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...records]
+                .sort((a, b) => (a.t < b.t ? 1 : -1))
+                .map((r, i) => (
+                  <tr key={r.t + i}>
+                    <td>{r.code || <span className="muted">(bez imienia)</span>}</td>
+                    <td>{r.klass}</td>
+                    <td>{r.round}</td>
+                    <td>{r.score}/20</td>
+                    <td>
+                      {Math.floor(r.seconds / 60)}:{String(r.seconds % 60).padStart(2, "0")}
+                    </td>
+                    <td>{time(r.t)}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
         <h2>Odsetek poprawnych odpowiedzi w pytaniach</h2>
         <div className="quiz-table-wrap">
           <table className="quiz-table quiz-table--questions">
@@ -345,8 +380,8 @@ function Report({ data }) {
 
       {duplicates.length > 0 && (
         <section>
-          <h2>Do wyjaśnienia – kody wpisane więcej niż raz</h2>
-          <p className="muted">Te kody nie są liczone w parach, dopóki nie zostanie jeden wynik w każdej rundzie.</p>
+          <h2>Do wyjaśnienia – imiona wpisane więcej niż raz w tej samej rundzie</h2>
+          <p className="muted">Te osoby nie są liczone w parach (np. dwie osoby o tym samym imieniu albo ktoś wysłał quiz dwa razy). Pełne wyniki są w tabeli „Wszystkie wyniki”.</p>
           <ul>
             {duplicates.map((d) => (
               <li key={d.round + d.code}>
