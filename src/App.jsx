@@ -16,6 +16,9 @@ const Wystawa = lazy(() => import("./pages/czerwiec/Wystawa"));
 const Przedstawienie = lazy(() => import("./pages/czerwiec/Przedstawienie"));
 const Groby = lazy(() => import("./pages/czerwiec/Groby"));
 const Fotorelacja = lazy(() => import("./pages/czerwiec/Fotorelacja"));
+const QuizZamoyska = lazy(() => import("./pages/quiz/QuizZamoyska"));
+const QuizProwadzacy = lazy(() => import("./pages/quiz/QuizProwadzacy"));
+const QuizStatystyki = lazy(() => import("./pages/quiz/QuizStatystyki"));
 const Spacerownik = lazy(() => import("./pages/czerwiec/Spacerownik"));
 const SpacerownikStop = lazy(() => import("./pages/czerwiec/SpacerownikStop"));
 const Prasa = lazy(() => import("./pages/czerwiec/Prasa"));
@@ -43,6 +46,9 @@ const PAGES = {
   "/przyjaciele": { title: "Przyjaciele i partnerzy", Component: Przyjaciele },
   "/wesprzyj": { title: "Wesprzyj nas", Component: Wesprzyj },
   "/kontakt": { title: "Kontakt", Component: Kontakt },
+  "/quiz-zamoyska": { title: "Quiz o Jadwidze Zamoyskiej", Component: QuizZamoyska },
+  "/quiz-zamoyska/prowadzacy": { title: "Quiz o Jadwidze Zamoyskiej – dla prowadzących", Component: QuizProwadzacy },
+  "/quiz-zamoyska/statystyki": { title: "Quiz o Jadwidze Zamoyskiej – statystyki", Component: QuizStatystyki },
 };
 
 const ARCHIVE_DETAILS = new Set(["pomnikipoznania", "ws44"]);

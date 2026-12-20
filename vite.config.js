@@ -48,6 +48,7 @@ const seoFiles = (noindex) => ({
       "/czerwiec56/groby",
       "/czerwiec56/spacerownik",
       "/czerwiec56/fotorelacja",
+      "/quiz-zamoyska",
       "/czerwiec56/spacerownik/prolog",
       ...Array.from({ length: 31 }, (_, i) => `/czerwiec56/spacerownik/przystanek-${String(i + 1).padStart(2, "0")}`),
       "/czerwiec56/prasa",
@@ -62,7 +63,7 @@ const seoFiles = (noindex) => ({
       resolve(dist, "sitemap.xml"),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     );
-    writeFileSync(resolve(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+    writeFileSync(resolve(dist, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /quiz-zamoyska/statystyki\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   },
 });
 

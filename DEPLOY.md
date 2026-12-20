@@ -125,3 +125,17 @@ Powrót do starej strony: przenieś zawartość `_stara_strona` z powrotem do `p
   plików DirectAdmin).
 - **Błąd 500** po wgraniu – usuń tymczasowo z `.htaccess` sekcje `<IfModule mod_headers.c>`
   i `<IfModule mod_deflate.c>` i daj znać.
+
+## Quiz o Jadwidze Zamoyskiej – statystyki
+
+Quiz (`/quiz-zamoyska`) zapisuje anonimowe odpowiedzi przez `api/quiz.php` (PHP na cyber_Folks,
+bez bazy danych) do pliku `domains/fundacjakochaniapoznania.pl/quiz-dane/zamoyska.jsonl` – poza
+`public_html`, więc nie da się go pobrać z przeglądarki, a wysyłka FTP go nie nadpisuje.
+
+Statystyki: `/quiz-zamoyska/statystyki`, chronione hasłem. Hasło ustawia się raz w GitHubie:
+**Settings → Secrets and variables → Actions → New repository secret** → nazwa `QUIZ_PASSWORD`,
+wartość = wybrane hasło. Przy następnej wysyłce workflow zapisze na serwerze tylko jego skrót
+(`api/quiz-config.php`). Zmiana hasła = zmiana sekretu i ponowne *Run workflow*.
+
+Kody QR i instrukcja dla nauczycieli: `/quiz-zamoyska/prowadzacy`
+(`?runda=przed` i `?runda=po` – dwie rundy badania przyrostu wiedzy, bez parametru – quiz otwarty).

@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: "Czerwiec ’56", to: "/czerwiec56", highlight: true, matchPrefix: true },
   { label: "Fundacja", to: "/fundacja" },
   { label: "Blog", to: "/blog" },
+  { label: "Quiz", to: "/quiz-zamoyska", matchPrefix: true },
   { label: "Przyjaciele i partnerzy", to: "/przyjaciele" },
   { label: "Wesprzyj nas", to: "/wesprzyj" },
   { label: "Kontakt", to: "/kontakt" },

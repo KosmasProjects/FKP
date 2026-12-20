@@ -27,6 +27,7 @@ jobs:
       # Wysyłka na serwer działa tylko, gdy ustawiono sekret FTP_SERVER.
       # Bez niego workflow tylko sprawdza, czy strona się buduje.
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      QUIZ_PASSWORD: ${{ secrets.QUIZ_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,6 +48,14 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
 
       - run: npm run build
+
+      # Hasło do statystyk quizu (/quiz-zamoyska/statystyki): z sekretu QUIZ_PASSWORD powstaje
+      # dist/api/quiz-config.php z samym skrótem hasła. Bez sekretu statystyki są wyłączone.
+      - name: Hasło do statystyk quizu
+        if: env.QUIZ_PASSWORD != ''
+        run: |
+          php -r 'echo "<?php\nreturn [\"password_hash\" => " . var_export(password_hash(getenv("QUIZ_PASSWORD"), PASSWORD_DEFAULT), true) . "];\n";' > dist/api/quiz-config.php
+          php -l dist/api/quiz-config.php
 
       # Wysyła zbudowaną stronę na serwer cyber_Folks (tylko zmienione pliki).
       # Dane konta FTP: sekrety FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (patrz DEPLOY.md).
