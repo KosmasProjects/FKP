@@ -1,0 +1,5 @@
+# Plik z hasłem do statystyk quizu i katalog z odpowiedziami nie są dostępne z przeglądarki.
+<Files "quiz-config.php">
+  Require all denied
+</Files>
+RedirectMatch 403 ^/api/quiz-dane/
